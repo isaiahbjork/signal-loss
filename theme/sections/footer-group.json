@@ -5,7 +5,8 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "note": "Drop 08 “Skip Zone” is planned for Fri Jan 15. Same rules: 300 units, numbered, limit 2."
+        "note": "Drop 08 “Skip Zone” is planned for Fri Jan 15. Same rules: 300 units, numbered, limit 2.",
+        "legal_note": "Names, reviews and figures on this site are illustrative."
       },
       "blocks": {
         "shop": {

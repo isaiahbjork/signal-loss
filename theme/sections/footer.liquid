@@ -9,14 +9,15 @@
     {%- endfor -%}
   </div>
   <div class="footer__mark wrap" aria-hidden="true"><svg viewBox="0 0 1000 152" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="fm-t"><rect width="1000" height="80"/></clipPath><clipPath id="fm-b"><rect y="87" width="1000" height="80"/></clipPath></defs><g font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="196" fill="currentColor"><text x="0" y="148" textLength="988" lengthAdjust="spacingAndGlyphs" clip-path="url(#fm-t)">{{ shop.name | upcase | escape }}</text><text x="12" y="148" textLength="988" lengthAdjust="spacingAndGlyphs" clip-path="url(#fm-b)">{{ shop.name | upcase | escape }}</text></g><rect y="80" width="112" height="7" fill="#FF2A1F"/></svg></div>
-  <div class="footer__base wrap mono"><p>{{ settings.ship_from | escape }}</p><p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p><p>{{ section.settings.signoff | escape }}</p></div>
+  <div class="footer__base wrap mono"><p>{{ settings.ship_from | escape }}</p><p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}{% if section.settings.legal_note != blank %}. {{ section.settings.legal_note | escape }}{% endif %}</p><p>{{ section.settings.signoff | escape }}</p></div>
 </footer>
 {% schema %}
 {
   "name": "Footer",
   "settings": [
     { "type": "text", "id": "note", "label": "Note under the notify field", "default": "Drop 08 “Skip Zone” is planned for Fri Jan 15. Same rules: 300 units, numbered, limit 2." },
-    { "type": "text", "id": "signoff", "label": "Sign-off line", "default": "WSL 313 · SIGN-OFF 03:12" }
+    { "type": "text", "id": "signoff", "label": "Sign-off line", "default": "WSL 313 · SIGN-OFF 03:12" },
+    { "type": "text", "id": "legal_note", "label": "Note after the copyright", "info": "For example that names, reviews and figures are illustrative. Leave empty to hide." }
   ],
   "blocks": [
     { "type": "menu", "name": "Link column", "limit": 4, "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" } ] }
