@@ -1,10 +1,11 @@
 {%- comment -%}
-  Product page. Baymard apparel items: in-scale model image (second media), size + fit sub-score from reviews,
-  model height and size worn, size guide drawer with an SVG garment diagram, delivery date, limit per customer, sticky ATC.
+  Product page. Baymard apparel items: in-scale model image (second media), fit guidance with the model's height and
+  size, an optional fit split from real data, size guide drawer with an SVG garment diagram, delivery date, limit per
+  customer, sticky ATC. Customer reviews come from a reviews app block, never from theme data.
   Kept quiet on purpose: real low stock from
   variant.inventory_quantity, dynamic checkout button. No upsells here: they show in the bag after an add.
-  Metafields (namespace custom): drop_units, fit_true, fit_small, fit_large, fit_reviews, fit_note, model_name,
-  model_height, model_size, size_chart (json), reviews (json list of {name, city, stars, fit, text, reply}).
+  Metafields (namespace custom): drop_units, fit_note, model_name, model_height, model_size, size_chart (json), and
+  fit_true, fit_small, fit_large, fit_reviews for the fit split (shown only when the section setting is on).
 {%- endcomment -%}
 {%- liquid
   assign m = product.metafields.custom
@@ -70,11 +71,25 @@
         <p class="sizes__low mono small" data-low aria-live="polite"></p>
         <p class="sizes__err small red" data-size-err aria-live="assertive"></p>
       </fieldset>
-      {%- if m.fit_true != blank and one == false -%}
+      {%- liquid
+        assign fit_split = false
+        if section.settings.show_fit_split and m.fit_true != blank and m.fit_reviews.value > 0
+          assign fit_split = true
+        endif
+        assign show_fit = false
+        unless one
+          if m.fit_note != blank or m.model_name != blank or fit_split
+            assign show_fit = true
+          endif
+        endunless
+      -%}
+      {%- if show_fit -%}
         <div class="fit">
-          <p class="fit__t"><span class="mono">Fit</span> <span>True to size for {{ m.fit_true }}% of <a href="#reviews">{{ m.fit_reviews }} fit notes</a>.{% if m.fit_note != blank %} {{ m.fit_note | escape }}.{% endif %}{% if m.model_name != blank %} <span class="muted">{{ m.model_name }} is {{ m.model_height }} and wears {{ m.model_size }}.</span>{% endif %}</span></p>
+          <p class="fit__t"><span class="mono">Fit</span> <span>{% if fit_split %}True to size for {{ m.fit_true }}% of {{ m.fit_reviews }} fit notes.{% endif %}{% if m.fit_note != blank %} {{ m.fit_note | escape }}.{% endif %}{% if m.model_name != blank %} <span class="muted">{{ m.model_name }} is {{ m.model_height }} and wears {{ m.model_size }}.</span>{% endif %}</span></p>
+          {%- if fit_split -%}
           <div class="fit__bar" role="img" aria-label="Fit from reviews: {{ m.fit_small }}% runs small, {{ m.fit_true }}% true to size, {{ m.fit_large }}% runs large"><span style="--w: {{ m.fit_small }}%"></span><span style="--w: {{ m.fit_true }}%" class="is-main"></span><span style="--w: {{ m.fit_large }}%"></span></div>
           <p class="fit__ends mono" aria-hidden="true"><span>Runs small</span><span>True</span><span>Runs large</span></p>
+          {%- endif -%}
         </div>
       {%- endif -%}
       <div class="buy__row">
@@ -89,23 +104,17 @@
     <div class="acc">
       <details><summary>Details</summary>{{ product.description }}</details>
       {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}{%- continue -%}{%- endif -%}
         <details {{ block.shopify_attributes }}><summary>{{ block.settings.heading | escape }}</summary>{{ block.settings.content }}</details>
       {%- endfor -%}
     </div>
   </section>
 </div>
 <div class="pdp-more wrap">
-  {%- assign reviews = m.reviews.value -%}
-  {%- if reviews != blank -%}
-    <section class="notes" id="reviews" aria-labelledby="rv-t">
-      <div class="notes__head"><h2 id="rv-t" class="h-md">Fit notes</h2><p class="small muted">{% if m.fit_note != blank %}{{ m.fit_note | escape }}, so these come from people who wore it. {% endif %}{{ m.fit_reviews }} notes. We answer every one under 4.</p></div>
-      <ul class="notes__list">
-        {%- for r in reviews -%}
-          <li class="note"><p class="note__top mono"><span class="note__stars" aria-label="{{ r.stars }} out of 5">{% for s in (1..5) %}{% if s <= r.stars %}★{% else %}<span class="note__off">★</span>{% endif %}{% endfor %}</span><span>{{ r.fit | escape }}</span><span>{{ r.city | escape }}</span></p><p>{{ r.text | escape }}</p>{% if r.reply != blank %}<p class="note__reply small"><b>{{ shop.name }}:</b> {{ r.reply | escape }}</p>{% endif %}</li>
-        {%- endfor -%}
-      </ul>
-    </section>
-  {%- endif -%}
+  {%- comment -%} Customer reviews: a reviews app's block (Judge.me, Okendo, Shopify Product Reviews) renders here. {%- endcomment -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == '@app' -%}<section class="pdp-reviews" id="reviews" {{ block.shopify_attributes }}>{% render block %}</section>{%- endif -%}
+  {%- endfor -%}
   {%- assign drop = settings.drop_collection -%}
   {%- if drop.products_count > 1 -%}
     <section class="related" aria-labelledby="rel-t"><h2 id="rel-t" class="h-md">Also in Drop {{ settings.drop_number }}</h2><ul class="related__row">
@@ -133,6 +142,7 @@
   "settings": [
     { "type": "page", "id": "notify_page", "label": "Notify / raffle page" },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show express checkout button (Shop Pay, Apple Pay)", "default": true },
+    { "type": "checkbox", "id": "show_fit_split", "label": "Show the fit split (custom.fit_true / fit_small / fit_large)", "info": "Turn on only when the numbers come from your own reviews or returns data.", "default": false },
     { "type": "paragraph", "content": "Upsells stay off the product page. \"Complete the fit\" (custom.pairs) and the set price show in the bag after an add; see Theme settings > Upsells and downsells." }
   ],
   "blocks": [
