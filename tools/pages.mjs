@@ -166,7 +166,7 @@ function footer(file = '') {
     <nav aria-label="Social links" class="footer__col"><p class="footer__k">Elsewhere</p><ul><li><a href="#" rel="me">Instagram</a></li><li><a href="#" rel="me">TikTok</a></li><li><a href="#" rel="me">YouTube</a></li></ul></nav>
   </div>
   <div class="footer__mark wrap" aria-hidden="true"><svg viewBox="0 0 1000 152" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="fm-t"><rect width="1000" height="80"/></clipPath><clipPath id="fm-b"><rect y="87" width="1000" height="80"/></clipPath></defs><g font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="196" fill="currentColor"><text x="0" y="148" textLength="988" lengthAdjust="spacingAndGlyphs" clip-path="url(#fm-t)">SIGNAL LOSS</text><text x="12" y="148" textLength="988" lengthAdjust="spacingAndGlyphs" clip-path="url(#fm-b)">SIGNAL LOSS</text></g><rect y="80" width="112" height="7" fill="#FF2A1F"/></svg></div>
-  <div class="footer__base wrap mono"><p>Eastern Market, Detroit, MI 48207</p><p>© 2026 Signal Loss</p>${stateSwitch()}</div>
+  <div class="footer__base wrap mono"><p>Eastern Market, Detroit, MI 48207</p><p>© 2026 Signal Loss. Names, reviews and figures on this site are illustrative.</p>${stateSwitch()}</div>
 </footer>`;
 }
 
