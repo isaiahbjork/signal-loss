@@ -1,6 +1,7 @@
 // Countdown that flips to LIVE, units-left bars that drain, the drop-state switch in the footer.
 import { dropInfo, setState, writeDemo, reducedMotion, win } from './state.js';
 import { makeNoise, loop } from './noise.js';
+import { relabel } from './roll.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -17,7 +18,7 @@ export function initDrop() {
   const noiseCv = document.querySelector('[data-noise]');
   const demoEl = document.querySelector('[data-demo]');
 
-  const say = (v) => { if (announce) announce.textContent = v === 'live' ? 'Drop 07 is live. 300 numbered units, limit 2 per customer.' : v === 't10' ? 'Drop 07 opens in 10 seconds.' : 'Drop 07 opens Fri Dec 11, 12:00 ET. Limit 2 per customer.'; };
+  const say = (v) => { if (announce) announce.textContent = v === 'live' ? 'Drop 07 is live. 300 numbered units, limit 2 per customer.' : v === 't10' ? 'Drop 07 opens in 10 seconds.' : relabel('Drop 07 opens Fri Dec 11, 12:00 ET. Limit 2 per customer.'); };
   if (info.preview) say(info.live ? 'live' : 'pre');
 
   // units-left model: exponential sell-through, the same for everyone at the same moment (no reset on reload)

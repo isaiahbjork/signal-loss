@@ -5,6 +5,7 @@ A custom Shopify Online Store 2.0 theme and storefront for a Detroit streetwear 
 ![The broadcast-shader hero with the drop countdown, then product cards wiping from the studio shot to the worn shot on hover](docs/scroll.gif)
 
 **Live site:** https://isaiahbjork.github.io/signal-loss/ (add `?state=live` to preview the open drop)
+
 **Live Shopify store:** https://signal-loss-demo.myshopify.com (password: showgh) · test payments: card number 1, any future expiry, any CVC
 
 ## What's inside
@@ -45,6 +46,7 @@ Shopify Liquid (OS 2.0 sections, blocks, metafields, the AJAX cart and customer 
 ## How it's built
 
 - **One source, two outputs.** `tools/pages.mjs` writes every storefront page from `data/catalog.json` with the same markup as the Liquid sections. `tools/build-theme.mjs` copies the shared CSS, fonts and images into `theme/assets`, builds the theme JS, zips the theme and writes `products.csv`.
+- **A drop that never goes stale.** On the static storefront the drop repeats weekly. Once the configured window closes, `storefront/src/js/roll.js` moves the drop, its close and the next drop forward by whole weeks (Friday 12:00 ET stays 12:00 ET across daylight saving) and rewrites the date labels to match. On Shopify the dates come from the theme settings.
 - **Metafield-driven product data.** Drop units, fit notes (true, small and large counts), the model's size, size charts, pairs and the post-add product live in `custom.*` metafields. The fit line ("True to size for 78% of 58 fit notes") is computed from them.
 - **Real store behaviour.** Add-ons can be bought before the drop, but drop pieces can't. The XXL raffle is a real customer form that tags entries `raffle, raffle-xxl, drop-07`. The Shop Pay installments line shows only when Shop Pay is enabled. "Show the live state" is editor-only.
 - **One film grade, grain in CSS.** `tools/photos.mjs` runs every night frame through the same grade (lifted blacks, teal shadows, sodium highlights, red halation). The grain is a 5 KB CSS overlay tile rather than being baked into every file.
@@ -76,4 +78,6 @@ On a store: `shopify theme dev --path theme --store <store>`. `docs/shopify-stor
 
 ## Credits
 
-All 39 photos were generated in Google Flow for this brand and art-directed from street and flat-lay style references. The studio shots are the flat lays lifted with Apple Vision's on-device subject lift. Big Shoulders Display, Space Mono and Inter are SIL OFL. The shader, icons, roundel and radio map were written in code. See [CREDITS.md](CREDITS.md).
+All 39 photos were generated in Google Flow for this brand; the people in them are not real. The studio shots are the flat lays lifted with Apple Vision's on-device subject lift. Big Shoulders Display, Space Mono and Inter are SIL OFL. The shader, icons, roundel and radio map were written in code. See [CREDITS.md](CREDITS.md).
+
+Designed and built by [Isaiah Bjorklund](https://isaiahbjork.com).

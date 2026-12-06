@@ -1,5 +1,5 @@
 // Studio product shots from the flat lays: each garment lifted off the concrete (Apple Vision subject lift,
-// run once into photos-incoming/cut/ with the free local `liftsubject` tool), then set on one even ground with
+// run once into photos-incoming/cut/ with a local `liftsubject` command-line tool), then set on one even ground with
 // a soft contact shadow, same scale rules for every piece. Writes {handle}-front-{240|480|800|1200}, the two real
 // backs and arc-0N-{...} (4:5) next to the other storefront images. Run after tools/photos.mjs.
 //   node tools/cutouts.mjs            (GROUND=#hex / DARK=#hex to change the grounds)

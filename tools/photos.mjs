@@ -1,4 +1,4 @@
-// Turns the Flow photo set (photos-incoming/flow/sl-*.jpg, made in Google Flow from Pinterest style references)
+// Turns the Flow photo set (photos-incoming/flow/sl-*.jpg, generated in Google Flow; the raw frames are not in the repo)
 // into the storefront's responsive AVIF/WebP files. Same file names the pages and the theme already use:
 //   {handle}-{model|back|detail}-{240|480|800|1200}   product images, 4:5 (the studio "front" is tools/cutouts.mjs)
 //   lb-{1..6}-{800|1200|1376}                         lookbook stations, 16:9; lb-2-tall-{480|800|928} is the phone hero
@@ -92,7 +92,7 @@ for (let i = 1; i <= 6; i++) if (want(`lb-${i}`)) await out(await load(`lb-${i}`
 // phone hero: the Ambassador Bridge frame cut to 4:5 around the back print
 if (want('lb-2')) await out(await crop45(await load('lb-2'), 0.62), 'lb-2-tall', [480, 800, 928], 0.8);
 for (const n of ['hero', 'hero-2']) if (want(n)) await out(await load(n), n, [800, 1200, 1376], 16 / 9);
-// round 4: the hero gets its own frame (the parking-deck back print, in no other slot) and a phone cut around the print;
+// the hero gets its own frame (the parking-deck back print, in no other slot) and a phone cut around the print;
 // the contact sheet and The 313 get outtakes plus daylight and detail frames, so the set isn't all night flash
 if (want('hero-r4')) {
   await out(await load('hero-r4'), 'hero-r4', [800, 1200, 1376, 1920], 16 / 9);

@@ -11,8 +11,8 @@ from collections import OrderedDict
 
 STORE = "signal-loss-demo.myshopify.com"
 THEME_ID = "gid://shopify/OnlineStoreTheme/195004661944"
-CLI = "/private/tmp/claude-501/s/502935494231/scratchpad/shopcli/node_modules/.bin/shopify"
-ENV = dict(os.environ, PATH="/Users/zay/.nvm/versions/node/v22.23.5/bin:" + os.environ["PATH"], CI="1")
+CLI = os.environ.get("SHOPIFY_CLI", "shopify")
+ENV = dict(os.environ, CI="1")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = "https://isaiahbjork.github.io/signal-loss/img/"
 CAT = json.load(open(os.path.join(HERE, "data", "catalog.json"), encoding="utf-8"))

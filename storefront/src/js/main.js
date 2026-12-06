@@ -5,7 +5,9 @@ import { reducedMotion } from './state.js';
 import { initUpsells, initExit } from './upsell.js';
 import { initSignal, initTune } from './signal.js';
 import { lockPage, unlockPage, openDialog, closeDialog } from './dialog.js';
+import { rollDrop, relabel } from './roll.js';
 
+rollDrop(); // static storefront: past the configured window, the drop and its labels move to the next week
 initDrop();
 initCart();
 initGuides();
@@ -166,7 +168,7 @@ document.querySelectorAll('[data-notify], [data-notify-shopify]').forEach((f) =>
     input.setAttribute('aria-invalid', String(!ok));
     msg.className = `notify__msg mono ${ok ? 'is-ok' : 'is-err'}`;
     msg.textContent = ok
-      ? `You're on the list. One ${input.type === 'email' ? 'email' : 'text'} at 11:55 ET, Fri Dec 11.`
+      ? relabel(`You're on the list. One ${input.type === 'email' ? 'email' : 'text'} at 11:55 ET, Fri Dec 11.`)
       : input.type === 'email' ? 'That email looks off. Check for a missing @ or dot.' : 'Enter a 10-digit US mobile number, like (313) 555-0107.';
     if (!ok) { e.preventDefault(); input.focus(); return; }
     if (shopify) { // send it: E.164 for phones, Shopify redirects back with the confirmation
@@ -201,7 +203,7 @@ document.querySelectorAll('[data-raffle]').forEach((f) => f.addEventListener('su
     return;
   }
   e.preventDefault();
-  m.textContent = 'Entered. Winners hear back Thu Dec 10 by 8:00 PM ET.';
+  m.textContent = relabel('Entered. Winners hear back Thu Dec 10 by 8:00 PM ET.');
 }));
 
 // collection filters: six pieces don't need a search box, just the types

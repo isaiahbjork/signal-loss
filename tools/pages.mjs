@@ -32,7 +32,7 @@ const ROUNDEL = `<g transform="translate(20 20)"><clipPath id="rc"><circle r="15
 // header size: a clean wordmark (the cut version is for big uses only, see the footer)
 const logo = `<svg class="logo__svg" viewBox="0 0 296 40" aria-hidden="true">${ROUNDEL}<text x="52" y="35.5" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="43" letter-spacing="1.2" fill="currentColor">SIGNAL LOSS</text></svg>`;
 
-// round 4: the theme's logo snippet and the favicon come from the same mark
+// one mark: the theme's logo snippet and the favicon come from the same mark
 fs.writeFileSync(path.join(ROOT, 'theme/snippets/logo.liquid'), logo + '\n');
 fs.writeFileSync(path.join(SF, 'public/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#0A0A09"/><g color="#EDEAE3">${ROUNDEL.replace('id="rc"', 'id="fc"').replace('url(#rc)', 'url(#fc)')}</g></svg>`);
 const tag = (n, total = 300) => `<svg class="numtag" viewBox="0 0 120 56" aria-hidden="true"><path d="M14 2h104v52H14L2 28Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="28" r="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="72" y="36" text-anchor="middle" font-family="Space Mono, monospace" font-size="20" fill="currentColor">${n}/${total}</text></svg>`;

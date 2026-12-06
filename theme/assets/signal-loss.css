@@ -261,7 +261,7 @@ body[data-state="live"] .units__txt { color: var(--bone); }
 .dial__head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: var(--s5); margin-bottom: var(--s4); }
 .dial__help { max-width: 52ch; color: #BDB9B1; }
 /* the stage fits the screen with the dial under it, so you can turn it without scrolling */
-/* round 4: the picture keeps the photos' own 16:9 (a "screen" with dark bars either side on wide monitors), so no
+/* Lookbook stations: the picture keeps the photos' own 16:9 (a "screen" with dark bars either side on wide monitors), so no
    station loses a head or a face to a 2.4:1 crop; it still fits one screen with the dial under it */
 .dial__stage { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc(max(420px, 100svh - 94px - 220px) * 16 / 9)); margin-inline: auto; overflow: hidden; background: #111; touch-action: pan-y; cursor: grab; }
 .dial--full .dial__stage { width: min(100%, calc(max(420px, 100svh - 94px - 262px) * 16 / 9)); }
@@ -839,7 +839,7 @@ section[id], [id="reviews"], [id="shipping"], :target { scroll-margin-top: calc(
 }
 [data-cart-page] { min-height: 640px; }
 
-/* ---------- round 4: the broadcast system ----------
+/* ---------- the broadcast system ----------
    One graphic device, used everywhere a section starts or a state changes: the SMPTE colour bars, run in the
    order a test card runs them, then cut by a red "dropout" where the signal goes. Never decorative filler:
    it marks section heads, the countdown, the 313 studio and loading frames. */
