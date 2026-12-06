@@ -4,6 +4,10 @@ A custom Shopify Online Store 2.0 theme and storefront for a Detroit streetwear 
 
 ![The broadcast-shader hero with the drop countdown, then product cards wiping from the studio shot to the worn shot on hover](docs/scroll.gif)
 
+**Case study (68 s)** · click the frame to play
+
+[![Signal Loss case study video, 68 seconds](docs/case-study-poster.jpg)](https://isaiahbjork.github.io/signal-loss/case-study.mp4)
+
 **Live site:** https://isaiahbjork.github.io/signal-loss/ (add `?state=live` to preview the open drop)
 
 **Live Shopify store:** https://signal-loss-demo.myshopify.com (password: showgh) · test payments: card number 1, any future expiry, any CVC
