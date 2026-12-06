@@ -3,3 +3,4 @@ dist/
 theme.zip
 .DS_Store
 __pycache__/
+build/
