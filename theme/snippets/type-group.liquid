@@ -1,0 +1,15 @@
+{%- comment -%} Prints the collection filter group for a product type (tops, bottoms, outerwear, headwear, extras). Accepts: t {%- endcomment -%}
+{%- liquid
+  assign k = t | downcase
+  if k contains 'hood' or k contains 'shirt' or k contains 'tee' or k contains 'sleeve' or k contains 'crew' or k contains 'top'
+    echo 'tops'
+  elsif k contains 'pant' or k contains 'cargo' or k contains 'short' or k contains 'jean'
+    echo 'bottoms'
+  elsif k contains 'jacket' or k contains 'coat' or k contains 'vest'
+    echo 'outerwear'
+  elsif k contains 'head' or k contains 'beanie' or k contains 'hat' or k contains 'cap'
+    echo 'headwear'
+  else
+    echo 'extras'
+  endif
+-%}

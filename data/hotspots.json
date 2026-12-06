@@ -1,0 +1,8 @@
+{
+  "lb-1": [{ "handle": "dead-air-hoodie", "x": 52, "y": 38 }, { "handle": "carrier-wave-cargo", "x": 51, "y": 70 }],
+  "lb-2": [{ "handle": "dead-air-hoodie", "x": 64, "y": 40 }],
+  "lb-3": [{ "handle": "313-khz-beanie", "x": 45, "y": 14 }, { "handle": "station-id-long-sleeve", "x": 51, "y": 40 }, { "handle": "carrier-wave-cargo", "x": 41, "y": 70 }],
+  "lb-4": [{ "handle": "test-pattern-tee", "x": 27, "y": 38 }, { "handle": "carrier-wave-cargo", "x": 28, "y": 66 }],
+  "lb-5": [{ "handle": "off-air-work-jacket", "x": 50, "y": 42 }],
+  "lb-6": [{ "handle": "dead-air-hoodie", "x": 52, "y": 42 }, { "handle": "313-khz-beanie", "x": 65, "y": 21 }, { "handle": "off-air-work-jacket", "x": 65, "y": 47 }, { "handle": "carrier-wave-cargo", "x": 67, "y": 76 }]
+}

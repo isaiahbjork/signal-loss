@@ -1,0 +1,382 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Signal Loss",
+    "theme_version": "1.0.0",
+    "theme_author": "Isaiah B.",
+    "theme_documentation_url": "https://isaiahbjork.github.io/signal-loss/",
+    "theme_support_url": "https://isaiahbjork.github.io/signal-loss/"
+  },
+  {
+    "name": "Drop",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The countdown, the live switch and every units-left bar read these. Inventory is the real Shopify inventory of each variant."
+      },
+      {
+        "type": "text",
+        "id": "drop_start",
+        "label": "Drop starts at (ISO 8601, UTC)",
+        "default": "2026-12-11T17:00:00Z",
+        "info": "12:00 ET is 17:00Z in winter, 16:00Z in summer."
+      },
+      {
+        "type": "text",
+        "id": "drop_label",
+        "label": "Drop start, as shoppers read it",
+        "default": "Fri Dec 11, 12:00 ET"
+      },
+      {
+        "type": "text",
+        "id": "drop_number",
+        "label": "Drop number",
+        "default": "07"
+      },
+      {
+        "type": "text",
+        "id": "drop_title",
+        "label": "Drop title",
+        "default": "Dead Air"
+      },
+      {
+        "type": "text",
+        "id": "drop_end",
+        "label": "Drop closes at (ISO 8601, UTC)",
+        "default": "2026-12-14T04:59:00Z",
+        "info": "The bag counts down to this while the drop is live. It must be a real close time, never a rolling one."
+      },
+      {
+        "type": "text",
+        "id": "next_drop_number",
+        "label": "Next drop number",
+        "default": "08"
+      },
+      {
+        "type": "text",
+        "id": "next_drop_label",
+        "label": "Next drop or restock, as shoppers read it",
+        "default": "Fri Jan 15, 12:00 ET"
+      },
+      {
+        "type": "range",
+        "id": "drop_units",
+        "label": "Units in this drop",
+        "min": 50,
+        "max": 1000,
+        "step": 10,
+        "default": 300
+      },
+      {
+        "type": "range",
+        "id": "limit_per_customer",
+        "label": "Limit per customer",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "collection",
+        "id": "drop_collection",
+        "label": "Current drop collection"
+      },
+      {
+        "type": "page",
+        "id": "notify_page",
+        "label": "Notify / raffle page",
+        "info": "Where \"Enter the raffle\" and \"get the text\" links go (the page on template page.notify)."
+      },
+      {
+        "type": "checkbox",
+        "id": "notify_sms",
+        "label": "Text sign-ups (needs an SMS app)",
+        "default": false,
+        "info": "Shopify's customer form needs an email address. Turn this on once an SMS app (Klaviyo, Postscript, Attentive) collects phone numbers; until then the notify form asks for an email."
+      },
+      {
+        "type": "select",
+        "id": "drop_preview_state",
+        "label": "Theme editor preview",
+        "default": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Follow the clock"
+          },
+          {
+            "value": "pre",
+            "label": "Show the countdown"
+          },
+          {
+            "value": "live",
+            "label": "Show the live state"
+          }
+        ],
+        "info": "Only applies inside the theme editor, so you can style both states before Friday."
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Black",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "color_bone",
+        "label": "Bone white",
+        "default": "#EDEAE3"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Broadcast red (actions)",
+        "default": "#FF2A1F"
+      }
+    ]
+  },
+  {
+    "name": "Shipping",
+    "settings": [
+      {
+        "type": "text",
+        "id": "ship_from",
+        "label": "Ships from",
+        "default": "Detroit, MI 48207"
+      },
+      {
+        "type": "select",
+        "id": "ship_tz",
+        "label": "Dispatch time zone",
+        "default": "America/New_York",
+        "options": [
+          {
+            "value": "America/New_York",
+            "label": "Eastern"
+          },
+          {
+            "value": "America/Chicago",
+            "label": "Central"
+          },
+          {
+            "value": "America/Denver",
+            "label": "Mountain"
+          },
+          {
+            "value": "America/Los_Angeles",
+            "label": "Pacific"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "cutoff_hour",
+        "label": "Same-day dispatch cutoff (24h, in that time zone)",
+        "min": 10,
+        "max": 18,
+        "step": 1,
+        "default": 14
+      },
+      {
+        "type": "textarea",
+        "id": "ship_holidays",
+        "label": "No-dispatch days",
+        "default": "2026-11-26\n2026-12-25\n2027-01-01\n2027-01-18\n2027-02-15\n2027-05-31",
+        "info": "One date per line, YYYY-MM-DD. Weekends are skipped automatically."
+      },
+      {
+        "type": "range",
+        "id": "ship_flat",
+        "label": "Flat US shipping under the free-shipping tier ($)",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "default": 8
+      }
+    ]
+  },
+  {
+    "name": "Cart rewards",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "One bar in the bag with three milestones. The bar only shows rewards; create the matching automatic discounts in Shopify admin (Discounts) so checkout applies them. See PUSH_TO_SHOPIFY.md."
+      },
+      {
+        "type": "number",
+        "id": "tier1_amount",
+        "label": "Milestone 1 at ($)",
+        "default": 100
+      },
+      {
+        "type": "text",
+        "id": "tier1_label",
+        "label": "Milestone 1 reward",
+        "default": "free shipping"
+      },
+      {
+        "type": "text",
+        "id": "tier1_short",
+        "label": "Milestone 1 short label",
+        "default": "Free shipping"
+      },
+      {
+        "type": "number",
+        "id": "tier2_amount",
+        "label": "Milestone 2 at ($)",
+        "default": 175
+      },
+      {
+        "type": "text",
+        "id": "tier2_label",
+        "label": "Milestone 2 reward",
+        "default": "the free sticker pack"
+      },
+      {
+        "type": "text",
+        "id": "tier2_short",
+        "label": "Milestone 2 short label",
+        "default": "Stickers"
+      },
+      {
+        "type": "product",
+        "id": "gift_product",
+        "label": "Gift with purchase at milestone 2",
+        "info": "Added to the bag automatically at the milestone (line property _gift) and removed if the bag drops below it. Pair it with a 100% automatic discount on this product."
+      },
+      {
+        "type": "number",
+        "id": "tier3_amount",
+        "label": "Milestone 3 at ($)",
+        "default": 300
+      },
+      {
+        "type": "text",
+        "id": "tier3_label",
+        "label": "Milestone 3 reward",
+        "default": "10% off the bag"
+      },
+      {
+        "type": "text",
+        "id": "tier3_short",
+        "label": "Milestone 3 short label",
+        "default": "10% off"
+      },
+      {
+        "type": "range",
+        "id": "tier3_percent",
+        "label": "Milestone 3 percent off",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 10
+      }
+    ]
+  },
+  {
+    "name": "Upsells and downsells",
+    "settings": [
+      {
+        "type": "product_list",
+        "id": "addon_products",
+        "label": "Small add-ons (bag gap fillers)",
+        "limit": 6,
+        "info": "Socks, tote, stickers. The bag offers one or two of these to close the gap to the next milestone."
+      },
+      {
+        "type": "product",
+        "id": "post_add_default",
+        "label": "After add to bag, suggest",
+        "info": "Per product override: metafield custom.post_add (product)."
+      },
+      {
+        "type": "header",
+        "content": "The set (shown in the bag after an add)"
+      },
+      {
+        "type": "text",
+        "id": "bundle_title",
+        "label": "Set name",
+        "default": "The Dead Air fit"
+      },
+      {
+        "type": "product_list",
+        "id": "bundle_products",
+        "label": "Pieces in the set",
+        "limit": 3,
+        "info": "Shown in the bag when one of these is added. The price comes from a Shopify automatic discount you create for the same pieces."
+      },
+      {
+        "type": "range",
+        "id": "bundle_percent",
+        "label": "Set discount",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "downsell_min",
+        "label": "Removal downsell for pieces from ($)",
+        "default": 100
+      },
+      {
+        "type": "product",
+        "id": "downsell_apparel",
+        "label": "Downsell: lower-priced piece (same size)"
+      },
+      {
+        "type": "product",
+        "id": "downsell_entry",
+        "label": "Downsell: entry item"
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Show 'Only N left' at or under",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "default": 6,
+        "info": "Reads real variant inventory. Nothing shows for untracked variants."
+      },
+      {
+        "type": "checkbox",
+        "id": "exit_offer",
+        "label": "Exit-intent offer on product and bag pages",
+        "default": true,
+        "info": "Desktop pointer only, once per session, never on scroll or mobile."
+      },
+      {
+        "type": "text",
+        "id": "exit_heading",
+        "label": "Exit offer heading",
+        "default": "Get the drop-day text."
+      },
+      {
+        "type": "textarea",
+        "id": "exit_text",
+        "label": "Exit offer text",
+        "default": "One message at 11:55 ET on drop day, five minutes before checkout opens. Text-list members get the sticker pack free in their first order."
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

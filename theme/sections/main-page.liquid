@@ -1,0 +1,11 @@
+<section class="wrap about" aria-labelledby="pg-h">
+  <p class="mono label red">{{ section.settings.label | escape }}</p>
+  <h1 id="pg-h" class="h-xl">{{ page.title | escape }}</h1>
+  <div class="about__grid">
+    <div class="about__text">{{ page.content }}</div>
+    {%- if section.settings.show_map -%}<figure class="about__map">{% render 'radio-map' %}</figure>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Page", "settings": [ { "type": "text", "id": "label", "label": "Label", "default": "The 313" }, { "type": "checkbox", "id": "show_map", "label": "Show Detroit radio map", "default": true } ] }
+{% endschema %}

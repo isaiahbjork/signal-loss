@@ -1,0 +1,3 @@
+<section class="wrap arc"><h1 class="h-xl">{{ 'customer.account' | t }}</h1><p>{{ customer.name }} · <a href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a> · <a href="{{ routes.account_addresses_url }}">{{ 'customer.addresses' | t }}</a></p>
+<h2 class="h-md">{{ 'customer.orders' | t }}</h2>
+<ol class="arc__list">{%- for order in customer.orders -%}<li class="arc__item"><p class="mono">{{ order.name }}</p><div><a href="{{ order.customer_url }}">{{ order.created_at | date: '%b %-d, %Y' }}</a> · {{ order.fulfillment_status_label }}</div><p class="mono">{{ order.total_price | money }}</p></li>{%- else -%}<li class="arc__item"><p>No orders yet.</p></li>{%- endfor -%}</ol></section>

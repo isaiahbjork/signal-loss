@@ -1,0 +1,22 @@
+{%- assign coll = section.settings.collection | default: settings.drop_collection -%}
+<section class="drop wrap" id="drop" aria-labelledby="drop-t-{{ section.id }}" data-section-id="{{ section.id }}" data-units-refresh>
+  <div class="sec-head"><h2 id="drop-t-{{ section.id }}" class="h-lg">{{ section.settings.heading | escape }}</h2><p class="sec-head__meta mono"><span data-when="pre">{{ coll.products_count }} pieces · numbered 001–{{ settings.drop_units }} · unlocks {{ settings.drop_label }}</span><span data-when="live">On air · <b data-drop-left>{{ settings.drop_units }}</b> / {{ settings.drop_units }} left · numbered · limit {{ settings.limit_per_customer }}</span></p></div>
+  <div class="grid-cards">
+    {%- for product in coll.products limit: section.settings.limit -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      {%- for i in (1..6) -%}<article class="card"><div class="card__media">{{ 'product-apparel-1' | placeholder_svg_tag: 'card__img' }}</div><p class="card__title">Piece {{ i }}</p></article>{%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Drop grid",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The drop" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Defaults to the drop collection in Theme settings." },
+    { "type": "range", "id": "limit", "label": "Pieces shown", "min": 2, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [ { "name": "Drop grid" } ]
+}
+{% endschema %}

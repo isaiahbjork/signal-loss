@@ -1,0 +1,218 @@
+{
+  "sections": {
+    "main": {
+      "type": "the-313",
+      "blocks": {
+        "st1": {
+          "type": "station",
+          "settings": {
+            "freq": "88.1",
+            "place": "Michigan Central",
+            "time": "Sun 6:40 AM",
+            "map_x": 160,
+            "map_y": 350,
+            "label_x": 160,
+            "label_y": 334,
+            "anchor": "middle"
+          }
+        },
+        "st2": {
+          "type": "station",
+          "settings": {
+            "freq": "91.9",
+            "place": "Under the Ambassador Bridge",
+            "time": "Thu 1:15 AM",
+            "map_x": 42,
+            "map_y": 402,
+            "label_x": 42,
+            "label_y": 386,
+            "anchor": "middle"
+          }
+        },
+        "st3": {
+          "type": "station",
+          "settings": {
+            "freq": "96.3",
+            "place": "Eastern Market, Shed 3",
+            "time": "Fri 11:20 PM",
+            "map_x": 322,
+            "map_y": 300,
+            "label_x": 310,
+            "label_y": 296,
+            "anchor": "end"
+          }
+        },
+        "st4": {
+          "type": "station",
+          "settings": {
+            "freq": "99.5",
+            "place": "People Mover, Times Square",
+            "time": "Tue 9:25 PM",
+            "map_x": 262,
+            "map_y": 372,
+            "label_x": 250,
+            "label_y": 376,
+            "anchor": "end"
+          }
+        },
+        "st5": {
+          "type": "station",
+          "settings": {
+            "freq": "101.9",
+            "place": "Dequindre Cut",
+            "time": "Wed 1:02 AM",
+            "map_x": 380,
+            "map_y": 360,
+            "label_x": 380,
+            "label_y": 386,
+            "anchor": "middle"
+          }
+        },
+        "st6": {
+          "type": "station",
+          "settings": {
+            "freq": "106.7",
+            "place": "Belle Isle, off-season",
+            "time": "Mon 6:15 AM",
+            "map_x": 532,
+            "map_y": 395,
+            "label_x": 532,
+            "label_y": 379,
+            "anchor": "middle"
+          }
+        },
+        "log1": {
+          "type": "step",
+          "settings": {
+            "when": "T−14 days",
+            "title": "The lookbook goes up.",
+            "text": "The text list opens the same day. You get one text, on drop day, and nothing else."
+          }
+        },
+        "log2": {
+          "type": "step",
+          "settings": {
+            "when": "11:55 ET",
+            "title": "The text goes out.",
+            "text": "Five minutes before the drop, with the link. Raffle winners for the scarce sizes already have theirs."
+          }
+        },
+        "log3": {
+          "type": "step",
+          "settings": {
+            "when": "12:00 ET",
+            "title": "On air.",
+            "text": "The countdown flips to live: 300 numbered units, limit 2 per customer, guest checkout, no accounts."
+          }
+        },
+        "log4": {
+          "type": "step",
+          "settings": {
+            "when": "Sold out",
+            "title": "Off air.",
+            "text": "The drop moves to the archive with the time it took. We don't restock; the pattern sometimes comes back, the piece doesn't."
+          }
+        },
+        "cr1": {
+          "type": "credit",
+          "settings": {
+            "role": "Pattern & cut",
+            "name": "Renee Castillo"
+          }
+        },
+        "cr2": {
+          "type": "credit",
+          "settings": {
+            "role": "Screens & ink",
+            "name": "Omari Wells"
+          }
+        },
+        "cr3": {
+          "type": "credit",
+          "settings": {
+            "role": "Drops, raffle, the text list",
+            "name": "Tasha Greer"
+          }
+        },
+        "cr4": {
+          "type": "credit",
+          "settings": {
+            "role": "Packing, shipping, returns",
+            "name": "Luis Ocampo"
+          }
+        },
+        "fa1": {
+          "type": "fact",
+          "settings": {
+            "key": "Dispatch",
+            "value": "Same day for orders by 2:00 PM ET on a business day. No dispatch on weekends or USPS holidays."
+          }
+        },
+        "fa2": {
+          "type": "fact",
+          "settings": {
+            "key": "Ground",
+            "value": "USPS Ground Advantage, 2–5 business days. Free over $100, otherwise $8."
+          }
+        },
+        "fa3": {
+          "type": "fact",
+          "settings": {
+            "key": "Express",
+            "value": "UPS 2nd Day, $14."
+          }
+        },
+        "fa4": {
+          "type": "fact",
+          "settings": {
+            "key": "Canada",
+            "value": "Flat $18."
+          }
+        },
+        "fa5": {
+          "type": "fact",
+          "settings": {
+            "key": "In the bag",
+            "value": "A free sticker pack over $175; 10% off the bag over $300."
+          }
+        },
+        "fa6": {
+          "type": "fact",
+          "settings": {
+            "key": "Returns",
+            "value": "Free returns and size swaps within 30 days: email returns@signalloss.example and Luis sends a label."
+          }
+        }
+      },
+      "block_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4",
+        "st5",
+        "st6",
+        "log1",
+        "log2",
+        "log3",
+        "log4",
+        "cr1",
+        "cr2",
+        "cr3",
+        "cr4",
+        "fa1",
+        "fa2",
+        "fa3",
+        "fa4",
+        "fa5",
+        "fa6"
+      ],
+      "settings": {
+        "lede": "Signal Loss started in a garage off Conant with one screen and a radio that only picked up static after 3 a.m. Every piece is cut, sewn or printed inside city limits. Every drop is 300 units, numbered by hand. We don't restock, we don't hold back sizes for friends, and we don't do resale bots: limit two, guest checkout, first come. When the signal drops, the drop is over.",
+        "lookbook": "lookbook"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

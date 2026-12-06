@@ -1,0 +1,35 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "note": "Drop 08 “Skip Zone” is planned for Fri Jan 15. Same rules: 300 units, numbered, limit 2."
+      },
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer-help"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

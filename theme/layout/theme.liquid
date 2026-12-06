@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {%- if settings.favicon -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
+  {{ 'bsd-900.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  <style>
+    @font-face { font-family: 'Big Shoulders Display'; src: url('{{ 'bsd-900.woff2' | asset_url }}') format('woff2'); font-weight: 900; font-display: swap; }
+    @font-face { font-family: 'Space Mono'; src: url('{{ 'mono-400.woff2' | asset_url }}') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('{{ 'inter-var.woff2' | asset_url }}') format('woff2'); font-weight: 100 900; font-display: swap; }
+    :root { --red: {{ settings.color_accent }}; --black: {{ settings.color_black }}; --bone: {{ settings.color_bone }}; }
+  </style>
+  {{ 'signal-loss.css' | asset_url | stylesheet_tag }}
+  <script>
+    document.documentElement.classList.add('js');
+    window.routes = {
+      cart_url: '{{ routes.cart_url }}',
+      cart_add_url: '{{ routes.cart_add_url }}',
+      cart_change_url: '{{ routes.cart_change_url }}',
+      cart_update_url: '{{ routes.cart_update_url }}'
+    };
+  </script>
+  {{ content_for_header }}
+</head>
+{%- liquid
+  assign drop_state = settings.drop_preview_state
+  if request.design_mode == false
+    assign drop_state = 'auto'
+  endif
+-%}
+<body class="template-{{ template.name }}" data-drop-start="{{ settings.drop_start }}" data-drop-label="{{ settings.drop_label | escape }}" data-preview="{{ drop_state }}" data-notify-url="{{ settings.notify_page.url }}">
+  {% render 'icon-sprite' %}
+  <a class="skip" href="#main">{{ 'accessibility.skip' | t }}</a>
+  {% sections 'header-group' %}
+  <main id="main">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  {%- comment -%} every drop piece's real inventory, so the live count (ticker, hero, grid head, menu) is right on any page {%- endcomment -%}
+  <div hidden data-units-all>{%- for p in settings.drop_collection.products limit: 12 -%}{% render 'units-bar', product: p %}{%- endfor -%}</div>
+  {% render 'cart-drawer' %}
+  {% render 'size-sheet' %}
+  {%- if settings.exit_offer -%}{%- if template.name == 'cart' -%}{% render 'exit-offer' %}{%- endif -%}{%- endif -%}
+  {% render 'sl-config' %}
+  <script src="{{ 'signal-loss.js' | asset_url }}" defer></script>
+</body>
+</html>

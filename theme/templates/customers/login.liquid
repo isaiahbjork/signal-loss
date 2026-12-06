@@ -1,0 +1,9 @@
+<section class="wrap nt"><h1 class="h-xl">{{ 'customer.login' | t }}</h1>
+{%- form 'customer_login', class: 'raffle' -%}
+  {{ form.errors | default_errors }}
+  <label for="l-email">{{ 'customer.email' | t }}</label><input id="l-email" type="email" name="customer[email]" autocomplete="email" required>
+  <label for="l-pw">{{ 'customer.password' | t }}</label><input id="l-pw" type="password" name="customer[password]" autocomplete="current-password" required>
+  <button class="btn btn--red" type="submit">{{ 'customer.login' | t }}</button>
+{%- endform -%}
+<p class="small">No account needed to buy. Guest checkout is always first.</p>
+<p><a href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a></p></section>

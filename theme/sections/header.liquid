@@ -1,0 +1,32 @@
+<header class="header" data-header>
+  <a class="logo" href="{{ routes.root_url }}">{% render 'logo' %}<span class="sr-only">{{ shop.name | escape }}</span></a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      {%- for link in section.settings.menu.links -%}
+        <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+  <a class="bag-btn" href="{{ routes.cart_url }}" data-cart-open aria-haspopup="dialog" aria-controls="cart">{{ 'general.bag' | t }} <span class="bag-btn__count mono">(<span data-cart-count aria-live="polite">{{ cart.item_count }}</span>)</span><span class="sr-only"> {{ 'general.items' | t }}</span></a>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">{{ 'general.menu' | t }}</button>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+  <ul>
+    {%- for link in section.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+  </ul>
+  {%- comment -%} the drop's status sits at the foot of the menu: countdown date before, units left once it's live {%- endcomment -%}
+  <a class="mobile-nav__drop" href="{{ settings.drop_collection.url | default: routes.all_products_collection_url }}">
+    {%- if section.settings.drop_image -%}{{ section.settings.drop_image | image_url: width: 192 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}<img src="{{ 'lb-2-tall-800.webp' | asset_url }}" alt="" width="96" height="120" loading="lazy" decoding="async">{%- endif -%}
+    <span><span class="mono">Drop {{ settings.drop_number }} “{{ settings.drop_title | escape }}”</span><span data-when="pre">Opens {{ settings.drop_label | escape }}</span><span data-when="live">On air · <b data-drop-left>{{ settings.drop_units }}</b> / {{ settings.drop_units }} left</span></span>
+  </a>
+</nav>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu" },
+    { "type": "image_picker", "id": "drop_image", "label": "Menu: drop thumbnail (4:5)" }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

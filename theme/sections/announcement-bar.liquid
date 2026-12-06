@@ -1,0 +1,22 @@
+{%- comment -%}
+  The crawl: a ticker that runs across the top like the foot of a broadcast. Items separated with |.
+  Before the drop it runs the pre-drop items; once live it runs the live items, where [left] is the live unit count.
+{%- endcomment -%}
+{%- assign items = section.settings.items | split: '|' -%}
+{%- assign live_items = section.settings.items_live | split: '|' -%}
+{%- capture left -%}<b data-drop-left>{{ settings.drop_units }}</b>{%- endcapture -%}
+<div class="announce" role="region" aria-label="Drop info">
+  <p class="sr-only" data-announce>{{ section.settings.items | replace: '|', '·' | escape }}</p>
+  <div class="crawl announce__crawl" aria-hidden="true" data-when="pre"><div class="crawl__track">{%- for r in (1..2) -%}<div class="crawl__run">{%- for t in items -%}<span>{{ t | strip | escape }}</span><i>●</i>{%- endfor -%}</div>{%- endfor -%}</div></div>
+  <div class="crawl announce__crawl" aria-hidden="true" data-when="live"><div class="crawl__track">{%- for r in (1..2) -%}<div class="crawl__run">{%- for t in live_items -%}<span>{{ t | strip | escape | replace: '[left]', left }}</span><i>●</i>{%- endfor -%}</div>{%- endfor -%}</div></div>
+</div>
+{% schema %}
+{
+  "name": "Announcement crawl",
+  "settings": [
+    { "type": "text", "id": "items", "label": "Before the drop (separate with |)", "default": "Drop 07 “Dead Air” | Fri Dec 11, 12:00 ET | 300 units, numbered 001–300 | Limit 2 per customer | No restocks | Ships from Detroit, MI" },
+    { "type": "text", "id": "items_live", "label": "While live (separate with |, [left] = units left)", "default": "On air now | Drop 07 “Dead Air” | [left] / 300 left | Limit 2 per customer | No restocks | Ships from Detroit, MI" }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

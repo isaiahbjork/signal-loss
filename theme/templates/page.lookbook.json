@@ -1,0 +1,223 @@
+{
+  "sections": {
+    "dial": {
+      "type": "lookbook-dial",
+      "settings": {
+        "heading": "Lookbook",
+        "full": true
+      },
+      "blocks": {
+        "s1": {
+          "type": "station",
+          "settings": {
+            "freq": 88.1,
+            "place": "Michigan Central",
+            "time": "Sun 6:40 AM",
+            "focus": 52,
+            "x_1": 52,
+            "y_1": 38,
+            "x_2": 51,
+            "y_2": 70,
+            "crop_y": 15,
+            "product_1": "dead-air-hoodie",
+            "product_2": "carrier-wave-cargo"
+          }
+        },
+        "s2": {
+          "type": "station",
+          "settings": {
+            "freq": 91.9,
+            "place": "Under the Ambassador Bridge",
+            "time": "Thu 1:15 AM",
+            "focus": 64,
+            "x_1": 64,
+            "y_1": 40,
+            "product_1": "dead-air-hoodie"
+          }
+        },
+        "s3": {
+          "type": "station",
+          "settings": {
+            "freq": 96.3,
+            "place": "Eastern Market, Shed 3",
+            "time": "Fri 11:20 PM",
+            "focus": 46,
+            "x_1": 45,
+            "y_1": 14,
+            "x_2": 51,
+            "y_2": 40,
+            "x_3": 41,
+            "y_3": 70,
+            "product_1": "313-khz-beanie",
+            "product_2": "station-id-long-sleeve",
+            "product_3": "carrier-wave-cargo"
+          }
+        },
+        "s4": {
+          "type": "station",
+          "settings": {
+            "freq": 99.5,
+            "place": "People Mover, Times Square",
+            "time": "Tue 9:25 PM",
+            "focus": 28,
+            "x_1": 27,
+            "y_1": 38,
+            "x_2": 28,
+            "y_2": 66,
+            "product_1": "test-pattern-tee",
+            "product_2": "carrier-wave-cargo"
+          }
+        },
+        "s5": {
+          "type": "station",
+          "settings": {
+            "freq": 101.9,
+            "place": "Dequindre Cut",
+            "time": "Wed 1:02 AM",
+            "focus": 50,
+            "x_1": 50,
+            "y_1": 42,
+            "crop_y": 30,
+            "product_1": "off-air-work-jacket"
+          }
+        },
+        "s6": {
+          "type": "station",
+          "settings": {
+            "freq": 106.7,
+            "place": "Belle Isle, off-season",
+            "time": "Mon 6:15 AM",
+            "focus": 62,
+            "x_1": 52,
+            "y_1": 42,
+            "x_2": 65,
+            "y_2": 21,
+            "x_3": 65,
+            "y_3": 47,
+            "product_1": "dead-air-hoodie",
+            "product_2": "313-khz-beanie",
+            "product_3": "off-air-work-jacket"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "sheet": {
+      "type": "film-strip",
+      "blocks": {
+        "f1": {
+          "type": "frame",
+          "settings": {
+            "frame": "1",
+            "caption": "Michigan Central · Sun 6:40 AM",
+            "product": "dead-air-hoodie",
+            "portrait": false,
+            "pick": false,
+            "freq": "88.1",
+            "product_2": "carrier-wave-cargo"
+          }
+        },
+        "f2": {
+          "type": "frame",
+          "settings": {
+            "frame": "4",
+            "caption": "Under the Ambassador Bridge · Thu 1:15 AM",
+            "product": "dead-air-hoodie",
+            "portrait": false,
+            "pick": true,
+            "freq": "91.9"
+          }
+        },
+        "f3": {
+          "type": "frame",
+          "settings": {
+            "frame": "6A",
+            "caption": "Marcus against a roll-down shutter, Gratiot Ave",
+            "product": "dead-air-hoodie",
+            "portrait": true,
+            "pick": false
+          }
+        },
+        "f4": {
+          "type": "frame",
+          "settings": {
+            "frame": "9",
+            "caption": "Eastern Market, Shed 3 · Fri 11:20 PM",
+            "product": "station-id-long-sleeve",
+            "portrait": false,
+            "pick": true,
+            "freq": "96.3",
+            "product_2": "313-khz-beanie"
+          }
+        },
+        "f5": {
+          "type": "frame",
+          "settings": {
+            "frame": "12A",
+            "caption": "Dee on the fence line, Eastern Market",
+            "product": "test-pattern-tee",
+            "portrait": true,
+            "pick": false
+          }
+        },
+        "f6": {
+          "type": "frame",
+          "settings": {
+            "frame": "15",
+            "caption": "People Mover, Times Square · Tue 9:25 PM",
+            "product": "test-pattern-tee",
+            "portrait": false,
+            "pick": true,
+            "freq": "99.5",
+            "product_2": "carrier-wave-cargo"
+          }
+        },
+        "f7": {
+          "type": "frame",
+          "settings": {
+            "frame": "19",
+            "caption": "Dequindre Cut · Wed 1:02 AM",
+            "product": "off-air-work-jacket",
+            "portrait": false,
+            "pick": false,
+            "freq": "101.9"
+          }
+        },
+        "f8": {
+          "type": "frame",
+          "settings": {
+            "frame": "23",
+            "caption": "Belle Isle, off-season · Mon 6:15 AM",
+            "product": "dead-air-hoodie",
+            "portrait": false,
+            "pick": false,
+            "freq": "106.7",
+            "product_2": "313-khz-beanie"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "dial",
+    "sheet"
+  ]
+}

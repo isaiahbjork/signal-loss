@@ -1,0 +1,22 @@
+{%- comment -%}
+  Detroit as a radio map: Woodward hub-and-spoke avenues, river, broadcast rings from the studio.
+  Accepts: stations (blocks of type "station" with freq, map_x, map_y, label_x, label_y, anchor), lookbook (page).
+  Each plotted station is a link that opens the lookbook tuned to it.
+{%- endcomment -%}
+<svg class="radio-map" viewBox="0 0 600 460" role="img" aria-labelledby="mapt{{ id }} mapd{{ id }}"><title id="mapt{{ id }}">Detroit drawn as a radio map</title><desc id="mapd{{ id }}">The avenues fan out from Campus Martius like the 1807 Woodward plan, the Detroit River runs along the bottom, and broadcast rings spread from our studio near Eastern Market.{% if stations %} The lookbook stations are marked; each one opens the lookbook tuned to it.{% endif %}</desc>
+  <defs><clipPath id="mapclip{{ id }}"><rect width="600" height="404"/></clipPath></defs>
+  <g fill="none" stroke="currentColor" clip-path="url(#mapclip{{ id }})">
+    <circle class="radio-map__ring" style="--i:0" cx="340" cy="328" r="56" stroke-width="1" opacity="0.60"/><circle class="radio-map__ring" style="--i:1" cx="340" cy="328" r="112" stroke-width="1" stroke-dasharray="2 6" opacity="0.52"/><circle class="radio-map__ring" style="--i:2" cx="340" cy="328" r="168" stroke-width="1" opacity="0.44"/><circle class="radio-map__ring" style="--i:3" cx="340" cy="328" r="224" stroke-width="1" stroke-dasharray="2 6" opacity="0.36"/><circle class="radio-map__ring" style="--i:4" cx="340" cy="328" r="280" stroke-width="1" opacity="0.28"/><circle class="radio-map__ring" style="--i:5" cx="340" cy="328" r="336" stroke-width="1" stroke-dasharray="2 6" opacity="0.20"/>
+    <path d="M300 392 L244 -65" stroke-width="1.25" stroke="#7a7873"/><path d="M300 392 L596 40" stroke-width="1.25" stroke="#7a7873"/><path d="M300 392 L-52 96" stroke-width="1.25" stroke="#7a7873"/><path d="M300 392 L-156 328" stroke-width="1.25" stroke="#7a7873"/><path d="M300 392 L754 320" stroke-width="1.25" stroke="#7a7873"/>
+  </g>
+  <path d="M0 420 C120 404 220 428 300 410 C380 394 470 424 600 384 V460 H0 Z" fill="#161615"/>
+  <path d="M0 420 C120 404 220 428 300 410 C380 394 470 424 600 384" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M488 404 C512 394 540 392 566 386" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <text x="263" y="94" class="radio-map__label" text-anchor="middle">WOODWARD</text><text x="474" y="185" class="radio-map__label" text-anchor="middle">GRATIOT</text><text x="86" y="212" class="radio-map__label" text-anchor="middle">GRAND RIVER</text><text x="82" y="351" class="radio-map__label" text-anchor="middle">MICHIGAN AVE</text><text x="448" y="357" class="radio-map__label" text-anchor="middle">JEFFERSON</text>
+  <text x="24" y="446" class="radio-map__label">DETROIT RIVER</text><text x="590" y="446" class="radio-map__label" text-anchor="end">WINDSOR, ON</text>
+  <circle cx="340" cy="328" r="5" fill="none" stroke="#FF2A1F" stroke-width="2"/><text x="352" y="{% if stations %}340{% else %}310{% endif %}" class="radio-map__label radio-map__label--red">WSL 313 · STUDIO</text>
+  <circle cx="300" cy="392" r="3.5" fill="currentColor"/><text x="288" y="412" class="radio-map__label" text-anchor="end">CAMPUS MARTIUS</text>
+  {%- for s in stations -%}{%- if s.type == 'station' -%}
+    <a href="{{ lookbook.url }}#f{{ s.settings.freq }}" class="radio-map__st"><title>{{ s.settings.freq }} FM, {{ s.settings.place | escape }}: tune the lookbook here</title><circle cx="{{ s.settings.map_x }}" cy="{{ s.settings.map_y }}" r="14" fill="transparent"/><rect x="{{ s.settings.map_x | minus: 4.5 }}" y="{{ s.settings.map_y | minus: 4.5 }}" width="9" height="9" transform="rotate(45 {{ s.settings.map_x }} {{ s.settings.map_y }})" fill="#FF2A1F"/><text x="{{ s.settings.label_x }}" y="{{ s.settings.label_y }}" text-anchor="{{ s.settings.anchor }}" class="radio-map__label radio-map__label--st">{{ s.settings.freq }}</text></a>
+  {%- endif -%}{%- endfor -%}
+</svg>

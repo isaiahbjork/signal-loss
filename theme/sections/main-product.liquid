@@ -1,0 +1,143 @@
+{%- comment -%}
+  Product page. Baymard apparel items: in-scale model image (second media), size + fit sub-score from reviews,
+  model height and size worn, size guide drawer with an SVG garment diagram, delivery date, limit per customer, sticky ATC.
+  Kept quiet on purpose: real low stock from
+  variant.inventory_quantity, dynamic checkout button. No upsells here: they show in the bag after an add.
+  Metafields (namespace custom): drop_units, fit_true, fit_small, fit_large, fit_reviews, fit_note, model_name,
+  model_height, model_size, size_chart (json), reviews (json list of {name, city, stars, fit, text, reply}).
+{%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign limit = settings.limit_per_customer
+  assign current_variant = product.selected_or_first_available_variant
+  comment
+    Drop pieces (custom.drop_units set) unlock with the drop; add-ons (socks, tote, stickers) can be bought any time.
+  endcomment
+  assign is_drop = false
+  if m.drop_units != blank
+    assign is_drop = true
+  endif
+  assign notify_url = section.settings.notify_page.url | default: settings.notify_page.url
+-%}
+<div class="pdp wrap" data-pdp data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}" data-price="{{ product.price | divided_by: 100.0 }}" data-limit="{{ limit }}" data-img="{{ product.featured_image | image_url: width: 240 }}" data-url="{{ product.url }}">
+  <nav class="crumbs mono small" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ shop.name | escape }}</a></li>{% if collection %}<li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>{% endif %}<li aria-current="page">{{ product.title | escape }}</li></ol></nav>
+  <section class="gallery" aria-label="{{ product.title | escape }} images" data-gallery>
+    <div class="gallery__main">
+      {%- for media in product.media limit: 6 -%}
+        <figure class="gallery__slide" {% unless forloop.first %}hidden{% endunless %} data-slide>
+          <div class="gallery__img{% if forloop.first %} is-studio{% elsif media.alt contains 'worn' or forloop.index == 2 %} grain{% endif %}"{% if forloop.first %} style="view-transition-name: p-{{ product.handle }}"{% endif %}>
+          {%- if forloop.first -%}
+            {{ media | image_url: width: 1200 | image_tag: widths: '480, 800, 1200', sizes: '(min-width: 900px) 55vw, 100vw', fetchpriority: 'high', loading: 'eager' }}
+          {%- else -%}
+            {{ media | image_url: width: 1200 | image_tag: widths: '480, 800, 1200', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'lazy' }}
+          {%- endif -%}
+          </div>
+          <figcaption class="gallery__cap mono">{{ forloop.index | prepend: '0' | slice: -2, 2 }} · {% if forloop.index == 2 and m.model_name != blank %}{{ m.model_name }} is {{ m.model_height }}{% if product.variants.size > 1 %}, wears {{ m.model_size }}{% endif %}{% else %}{{ media.alt | default: product.title | escape }}{% endif %}</figcaption>
+        </figure>
+      {%- else -%}
+        <figure class="gallery__slide" data-slide><div class="gallery__img">{{ 'product-apparel-1' | placeholder_svg_tag }}</div></figure>
+      {%- endfor -%}
+    </div>
+    <div class="gallery__thumbs" role="group" aria-label="Choose image">
+      {%- for media in product.media limit: 6 -%}
+        <button type="button" class="thumb" data-thumb="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Show image {{ forloop.index }}: {{ media.alt | escape }}">{{ media | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
+      {%- endfor -%}
+    </div>
+  </section>
+  <section class="buy" aria-labelledby="pt" data-buy-col>
+    <p class="mono small buy__sku">{{ current_variant.sku }} · Drop {{ settings.drop_number }} / {{ settings.drop_title }}{% if product.selected_or_first_available_variant.option2 %} · {{ product.selected_or_first_available_variant.option2 }}{% endif %}</p>
+    <h1 id="pt" class="buy__title">{{ product.title | escape }}</h1>
+    <p class="buy__price mono">{{ current_variant.price | money_without_trailing_zeros }}</p>
+    {%- if is_drop -%}
+    {% render 'units-bar', product: product, big: true %}
+    <p class="buy__limit mono small">Limit {{ limit }} · tag numbered at packing {% render 'numtag', n: '###', total: m.drop_units.value %}</p>
+    {%- else -%}
+    <p class="buy__limit mono small">Add-on · not numbered · ships with your drop order or on its own</p>
+    {%- endif -%}
+    {%- form 'product', product, class: 'buy__form', data-buy: '', novalidate: 'novalidate' -%}
+      {%- assign one = false -%}{%- if product.variants.size == 1 -%}{%- assign one = true -%}{%- endif -%}
+      <fieldset class="sizes{% if one %} sizes--one{% endif %}"><legend class="sizes__legend"><span>{{ 'product.size' | t }}</span>{% unless one %} <button type="button" class="link small" data-guide-open aria-haspopup="dialog" aria-controls="guide">{{ 'product.size_guide' | t }}</button>{% endunless %}</legend>
+        <div class="sizes__row">
+          {%- for variant in product.variants -%}
+            <label class="size{% unless variant.available %} is-out{% endunless %}"><input type="radio" name="id" value="{{ variant.id }}" data-variant-id="{{ variant.id }}" data-size="{{ variant.title | replace: 'Default Title', 'One size' | escape }}" data-stock="{% if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' %}{{ variant.inventory_quantity }}{% endif %}" {% unless variant.available %}disabled{% endunless %} {% if product.variants.size == 1 %}checked{% endif %}><span class="mono">{{ variant.title | replace: 'Default Title', 'One size' }}</span>{% unless variant.available %}<span class="sr-only">, {{ 'accessibility.sold_out_size' | t }}</span>{% endunless %}</label>
+          {%- endfor -%}
+        </div>
+        {%- if is_drop -%}
+          {%- assign out = '' -%}{%- assign out_n = 0 -%}
+          {%- for variant in product.variants -%}{%- unless variant.available -%}{%- assign out_n = out_n | plus: 1 -%}{%- if out != '' -%}{%- assign out = out | append: ', ' -%}{%- endif -%}{%- assign out = out | append: variant.title -%}{%- endunless -%}{%- endfor -%}
+          {%- if out_n > 0 and product.available -%}<p class="small muted sizes__raffle">{{ out }} {% if out_n > 1 %}go{% else %}goes{% endif %} by raffle to the text list, never to a bot. <a href="{{ notify_url | default: routes.root_url }}">Enter the raffle</a>.</p>{%- endif -%}
+        {%- endif -%}
+        <p class="sizes__low mono small" data-low aria-live="polite"></p>
+        <p class="sizes__err small red" data-size-err aria-live="assertive"></p>
+      </fieldset>
+      {%- if m.fit_true != blank and one == false -%}
+        <div class="fit">
+          <p class="fit__t"><span class="mono">Fit</span> <span>True to size for {{ m.fit_true }}% of <a href="#reviews">{{ m.fit_reviews }} fit notes</a>.{% if m.fit_note != blank %} {{ m.fit_note | escape }}.{% endif %}{% if m.model_name != blank %} <span class="muted">{{ m.model_name }} is {{ m.model_height }} and wears {{ m.model_size }}.</span>{% endif %}</span></p>
+          <div class="fit__bar" role="img" aria-label="Fit from reviews: {{ m.fit_small }}% runs small, {{ m.fit_true }}% true to size, {{ m.fit_large }}% runs large"><span style="--w: {{ m.fit_small }}%"></span><span style="--w: {{ m.fit_true }}%" class="is-main"></span><span style="--w: {{ m.fit_large }}%"></span></div>
+          <p class="fit__ends mono" aria-hidden="true"><span>Runs small</span><span>True</span><span>Runs large</span></p>
+        </div>
+      {%- endif -%}
+      <div class="buy__row">
+        <div class="stepper" role="group" aria-label="{{ 'accessibility.quantity' | t }}"{% if is_drop %} data-when="live"{% endif %}><button type="button" class="stepper__b" data-step="-1" aria-label="{{ 'accessibility.one_fewer' | t }}">−</button><input class="mono" type="number" inputmode="numeric" name="quantity" value="1" min="1" max="{{ limit }}" aria-label="{{ 'accessibility.quantity' | t }}" data-qty><button type="button" class="stepper__b" data-step="1" aria-label="{{ 'accessibility.one_more' | t }}">+</button></div>
+        <button class="btn btn--red btn--block" type="submit" data-atc{% if is_drop %} data-when="live"{% endif %} {% unless product.available %}disabled{% endunless %}>{% if product.available %}{{ 'product.add' | t }} · <span class="mono">{{ current_variant.price | money_without_trailing_zeros }}</span>{% else %}{{ 'general.sold_out' | t }}{% endif %}</button>
+        {%- if is_drop -%}<a class="btn btn--ghost btn--block" href="{{ notify_url | default: '#' }}" data-when="pre">{{ 'general.unlocks' | t: label: settings.drop_label }} · get the text</a>{%- endif -%}
+      </div>
+      {%- if section.settings.show_dynamic_checkout -%}<div class="buy__dyn"{% if is_drop %} data-when="live"{% endif %}>{{ form | payment_button }}</div>{%- endif -%}
+    {%- endform -%}
+    <p class="buy__sold small" data-sold-note>Off air. Sold-out pieces never restock. <a href="{{ notify_url | default: routes.root_url }}">Get the text for the next drop</a> or <a href="{{ blogs.archive.url | default: routes.root_url }}">see what went before</a>.</p>
+    <p class="ship mono"><span data-delivery>Ships from {{ settings.ship_from | split: ',' | first | escape }}.</span> <span data-cutoff></span></p>
+    <div class="acc">
+      <details><summary>Details</summary>{{ product.description }}</details>
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}><summary>{{ block.settings.heading | escape }}</summary>{{ block.settings.content }}</details>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+<div class="pdp-more wrap">
+  {%- assign reviews = m.reviews.value -%}
+  {%- if reviews != blank -%}
+    <section class="notes" id="reviews" aria-labelledby="rv-t">
+      <div class="notes__head"><h2 id="rv-t" class="h-md">Fit notes</h2><p class="small muted">{% if m.fit_note != blank %}{{ m.fit_note | escape }}, so these come from people who wore it. {% endif %}{{ m.fit_reviews }} notes. We answer every one under 4.</p></div>
+      <ul class="notes__list">
+        {%- for r in reviews -%}
+          <li class="note"><p class="note__top mono"><span class="note__stars" aria-label="{{ r.stars }} out of 5">{% for s in (1..5) %}{% if s <= r.stars %}★{% else %}<span class="note__off">★</span>{% endif %}{% endfor %}</span><span>{{ r.fit | escape }}</span><span>{{ r.city | escape }}</span></p><p>{{ r.text | escape }}</p>{% if r.reply != blank %}<p class="note__reply small"><b>{{ shop.name }}:</b> {{ r.reply | escape }}</p>{% endif %}</li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+  {%- assign drop = settings.drop_collection -%}
+  {%- if drop.products_count > 1 -%}
+    <section class="related" aria-labelledby="rel-t"><h2 id="rel-t" class="h-md">Also in Drop {{ settings.drop_number }}</h2><ul class="related__row">
+      {%- for x in drop.products limit: 7 -%}{%- if x.handle != product.handle -%}
+        <li><a class="mini" href="{{ x.url }}"><span class="mini__img" style="view-transition-name: p-{{ x.handle }}">{{ x.featured_media | image_url: width: 480 | image_tag: widths: '240, 480', sizes: '(min-width: 900px) 16vw, 40vw', loading: 'lazy', alt: '' }}</span><span class="mini__t">{{ x.title | escape }}</span><span class="mono">{{ x.price | money_without_trailing_zeros }}</span></a></li>
+      {%- endif -%}{%- endfor -%}
+    </ul></section>
+  {%- endif -%}
+</div>
+<div class="sticky-atc" data-sticky-atc aria-hidden="true">
+  <p class="sticky-atc__t"><b>{{ product.title | escape }}</b> <span class="mono">{{ product.price | money_without_trailing_zeros }}</span></p>
+  <button class="btn btn--red" type="button" data-sticky-go{% if is_drop %} data-when="live"{% endif %} tabindex="-1">Choose size</button>
+  {%- if is_drop -%}<a class="btn btn--ghost" href="{{ notify_url | default: '#' }}" data-when="pre" tabindex="-1">Get the text</a>{%- endif -%}
+</div>
+{%- unless product.variants.size == 1 -%}<div class="drawer drawer--guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-t" hidden data-guide>
+  <div class="drawer__scrim" data-guide-close></div>
+  <div class="drawer__panel" tabindex="-1" data-lenis-prevent>
+    <div class="drawer__head"><h2 id="guide-t" class="h-sm">{{ 'product.size_guide' | t }} · {{ product.title | escape }}</h2><button class="icon-btn" type="button" data-guide-close aria-label="{{ 'accessibility.close' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    {% render 'size-guide', product: product %}
+  </div>
+</div>{%- endunless -%}
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "page", "id": "notify_page", "label": "Notify / raffle page" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show express checkout button (Shop Pay, Apple Pay)", "default": true },
+    { "type": "paragraph", "content": "Upsells stay off the product page. \"Complete the fit\" (custom.pairs) and the set price show in the bag after an add; see Theme settings > Upsells and downsells." }
+  ],
+  "blocks": [
+    { "type": "accordion", "name": "Accordion row", "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Care" }, { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Cold wash inside out, hang dry.</p>" } ] },
+    { "type": "@app" }
+  ]
+}
+{% endschema %}

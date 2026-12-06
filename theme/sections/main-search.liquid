@@ -1,0 +1,14 @@
+<section class="coll wrap" aria-labelledby="s-h">
+  <h1 id="s-h" class="h-xl">{{ 'search.title' | t }}</h1>
+  <form class="search" action="{{ routes.search_url }}" role="search"><label class="sr-only" for="sq">Search</label><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="sq" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search Signal Loss"></form>
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <div class="empty"><p class="h-sm">{{ 'search.none' | t }}</p><p class="muted">No results for “{{ search.terms | escape }}”. Try “hoodie”, “grey” or “beanie”.</p></div>
+    {%- else -%}
+      <div class="grid-cards">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- else -%}<article class="card"><h2 class="card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h2></article>{%- endif -%}{%- endfor -%}</div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

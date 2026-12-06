@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "care": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Care",
+            "content": "<p>Cold wash inside out, hang dry. Low tumble if you must. Don't iron the print.</p>"
+          }
+        },
+        "ship": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>Ships from our studio near Eastern Market, Detroit. Returns and swaps are free within 30 days.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "care",
+        "ship"
+      ],
+      "settings": {
+        "show_dynamic_checkout": true,
+        "notify_page": "get-the-text"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,6 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ shop.name }} gift card</title>{{ 'signal-loss.css' | asset_url | stylesheet_tag }}{{ content_for_header }}</head>
+<body><main class="wrap nf"><p class="mono label red">{{ shop.name }} gift card</p><h1 class="h-xl">{{ gift_card.initial_value | money }}</h1><p class="mono">Code: {{ gift_card.code | format_code }}</p><p>Balance {{ gift_card.balance | money }}{% if gift_card.expires_on %} · expires {{ gift_card.expires_on | date: '%b %-d, %Y' }}{% endif %}</p><p><a class="btn btn--red" href="{{ shop.url }}">Shop the drop</a></p></main></body>
+</html>

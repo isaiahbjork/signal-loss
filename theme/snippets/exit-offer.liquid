@@ -1,0 +1,16 @@
+{%- comment -%}
+  Exit-intent offer: desktop pointer only, once per session, product and bag pages. Never on scroll or touch.
+  Text and the on/off switch live in Theme settings > Upsells and downsells.
+{%- endcomment -%}
+<div class="drawer drawer--exit" id="exit" role="dialog" aria-modal="true" aria-labelledby="exit-t" hidden data-exit>
+  <div class="drawer__scrim" data-exit-close></div>
+  <div class="drawer__panel exit" tabindex="-1">
+    <div class="drawer__head"><p class="mono label">Before you tune out</p><button class="icon-btn" type="button" data-exit-close aria-label="{{ 'accessibility.close' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="exit__body">
+      <h2 id="exit-t" class="h-lg">{{ settings.exit_heading | escape }}</h2>
+      <p>{{ settings.exit_text | escape }}</p>
+      {% render 'notify-form', id: 'ex', compact: true %}
+      {%- if settings.tier2_amount -%}<p class="small muted">Not now? {{ settings.tier2_label | capitalize | escape }} is also yours in any bag over {{ settings.tier2_amount | times: 100 | money_without_trailing_zeros }}.</p>{%- endif -%}
+    </div>
+  </div>
+</div>

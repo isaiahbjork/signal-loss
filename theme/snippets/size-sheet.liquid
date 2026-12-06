@@ -1,0 +1,9 @@
+{%- comment -%} Phones: "+ Add" on a product card opens this sheet of sizes (filled by signal-loss.js from the card's own variants). {%- endcomment -%}
+<div class="drawer drawer--sheet" id="sizes-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden data-size-sheet>
+  <div class="drawer__scrim" data-sheet-close></div>
+  <div class="drawer__panel" tabindex="-1" data-lenis-prevent>
+    <div class="drawer__head"><p id="sheet-t" class="sheet-t"><b data-sheet-title></b> <span class="mono" data-sheet-price></span></p><button class="icon-btn" type="button" data-sheet-close aria-label="{{ 'accessibility.close' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="sheet-sizes" role="group" aria-label="Pick a size" data-sheet-sizes></div>
+    <p class="sheet-note small muted" data-sheet-note hidden></p>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<section class="wrap nt"><h1 class="h-xl">{{ 'customer.addresses' | t }}</h1>
+{%- for address in customer.addresses -%}<p>{{ address | format_address }}</p>{%- endfor -%}
+{%- form 'customer_address', customer.new_address, class: 'raffle' -%}
+  <label for="a1">Address</label><input id="a1" name="address[address1]" autocomplete="address-line1" required>
+  <label for="ac">City</label><input id="ac" name="address[city]" autocomplete="address-level2" required>
+  <label for="az">ZIP</label><input id="az" name="address[zip]" autocomplete="postal-code" required>
+  <label for="ap">Phone <span class="muted small">(optional, only for the courier)</span></label><input id="ap" name="address[phone]" autocomplete="tel">
+  <button class="btn btn--red" type="submit">{{ 'customer.submit' | t }}</button>
+{%- endform -%}</section>

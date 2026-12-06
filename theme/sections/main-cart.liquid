@@ -1,0 +1,24 @@
+<section class="wrap cartpage" aria-labelledby="cp-h">
+  <h1 id="cp-h" class="h-xl">{{ 'cart.title' | t }}</h1>
+  {%- comment -%} No-JS fallback: a real cart form. With JS, signal-loss.js replaces it with the live cart UI. {%- endcomment -%}
+  <div data-cart-body data-cart-page>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart">
+        <ul class="cart__lines">
+          {%- for item in cart.items -%}
+            <li class="line">{{ item.image | image_url: width: 176 | image_tag: class: 'line__img', alt: '' }}<div><p class="line__t"><a href="{{ item.url }}">{{ item.product.title | escape }}</a></p><p class="line__meta">{{ item.variant.title }}</p><label class="sr-only" for="q-{{ item.key }}">Quantity</label><input id="q-{{ item.key }}" name="updates[]" value="{{ item.quantity }}" type="number" min="0" max="{{ settings.limit_per_customer }}"></div><p class="line__price mono">{{ item.final_line_price | money }}</p></li>
+          {%- endfor -%}
+        </ul>
+        <label for="cart-note">Gift note (optional)</label><textarea id="cart-note" name="note">{{ cart.note }}</textarea>
+        <p class="cart__sum"><span>{{ 'cart.subtotal' | t }}</span> <span class="mono">{{ cart.total_price | money }}</span></p>
+        <button class="btn btn--red btn--block" type="submit" name="checkout">{{ 'cart.checkout_guest' | t }}</button>
+      </form>
+    {%- else -%}
+      <div class="cart-empty"><p class="h-sm">{{ 'cart.empty' | t }}</p><a class="btn btn--red" href="{{ routes.all_products_collection_url }}">{{ 'general.see_drop' | t }}</a></div>
+    {%- endif -%}
+  </div>
+  {%- if additional_checkout_buttons and cart.item_count > 0 -%}<div class="cart__dyn cartpage__dyn" data-dyn-checkout><p class="cart__or">or express</p>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

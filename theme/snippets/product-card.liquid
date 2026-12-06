@@ -1,0 +1,36 @@
+{%- comment -%}
+  Product card: the studio shot, the worn shot wipes in on hover, units-left bar, quick-add sizes (desktop) or "+ Add"
+  opening the size sheet (phones). Accepts: product, sizes, type (collection filter group)
+{%- endcomment -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 900px) 33vw, 50vw'
+  assign alt_image = product.media[1] | default: product.featured_media
+-%}
+<article class="card{% unless product.available %} is-sold{% endunless %}" data-product-card{% if type != blank %} data-type="{{ type }}"{% endif %} data-handle="{{ product.handle }}" data-title="{{ product.title | escape }}" data-price="{{ product.price | money_without_trailing_zeros }}">
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true" draggable="false" style="view-transition-name: p-{{ product.handle }}">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 1200 | image_tag: widths: '480, 800, 1200', sizes: sizes, loading: 'lazy', class: 'card__img', alt: product.featured_media.alt }}
+      {%- if product.media.size > 1 -%}
+        {{ alt_image | image_url: width: 1200 | image_tag: widths: '480, 800, 1200', sizes: sizes, loading: 'lazy', class: 'card__img card__img--alt', alt: alt_image.alt }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card__img' }}
+    {%- endif -%}
+  </a>
+  <div class="card__info">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    <p class="card__price mono">{{ product.price | money_without_trailing_zeros }}</p>
+  </div>
+  {%- if product.metafields.custom.drop_units != blank -%}{% render 'units-bar', product: product %}{%- endif -%}
+  <div class="card__buy"{% if product.metafields.custom.drop_units != blank %} data-when="live"{% endif %}>
+    <div class="quick" role="group" aria-label="Quick add {{ product.title | escape }}">
+      {%- for variant in product.variants -%}
+        <button type="button" class="quick__size mono" data-quick-add data-size="{{ variant.title | escape }}" data-variant-id="{{ variant.id }}"
+          {% if variant.available %}aria-label="Add {{ product.title | escape }}, size {{ variant.title | escape }}"{% else %}disabled aria-label="{{ variant.title | escape }}, {{ 'accessibility.sold_out_size' | t }}"{% endif %}>
+          {%- if variant.title == 'Default Title' -%}Add{%- else -%}{{ variant.title }}{%- endif -%}
+        </button>
+      {%- endfor -%}
+    </div>
+    <button type="button" class="card__add" data-sheet-open aria-haspopup="dialog">+ Add</button>
+  </div>
+</article>

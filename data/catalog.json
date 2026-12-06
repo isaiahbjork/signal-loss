@@ -1,0 +1,793 @@
+{
+ "shop": {
+  "name": "Signal Loss",
+  "city": "Detroit, MI",
+  "currencyCode": "USD",
+  "perCustomerLimit": 2
+ },
+ "drop": {
+  "number": "07",
+  "title": "Dead Air",
+  "handle": "drop-07-dead-air",
+  "units": 300,
+  "startsAt": "2026-12-11T17:00:00Z",
+  "startsAtLabel": "Fri Dec 11, 12:00 ET",
+  "blurb": "Six pieces cut and printed on the east side, numbered 001 to 300. Dead air is the gap between the last song and whatever comes next. This is that gap, in heavyweight cotton.",
+  "teaser": "Recorded off a dead channel on Woodward at 3:12 a.m.",
+  "endsAt": "2026-12-14T04:59:00Z",
+  "endsAtLabel": "Sun Dec 13, 11:59 PM ET"
+ },
+ "products": [
+  {
+   "handle": "dead-air-hoodie",
+   "title": "Dead Air Hoodie",
+   "sku": "SL-07-01",
+   "productType": "Hoodie",
+   "priceRange": {
+    "minVariantPrice": {
+     "amount": "128.00",
+     "currencyCode": "USD"
+    }
+   },
+   "colour": "Bone",
+   "units": 80,
+   "tau": 380,
+   "previewLeft": 41,
+   "description": "14 oz brushed-back fleece, garment dyed bone, then screen printed off Conant with a two-colour front and a full test-card back. Boxy through the body, dropped shoulder, double-layer hood with flat cotton drawcords.",
+   "details": [
+    "14 oz / 475 gsm 100% cotton fleece",
+    "Garment dyed, pre-shrunk (under 3%)",
+    "Water-based inks, 2 front / 4 back",
+    "Numbered woven tag at hem: ###/080",
+    "Cut, sewn and printed in Detroit, MI"
+   ],
+   "fit": {
+    "label": "Boxy, dropped shoulder",
+    "trueToSize": 78,
+    "small": 9,
+    "large": 13,
+    "reviews": 58,
+    "rating": 4.7,
+    "source": "Same blank as Drop 05's Night Shift hoodie"
+   },
+   "model": {
+    "name": "Marcus",
+    "height": "6'1\"",
+    "weight": "175 lb",
+    "wears": "L"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "soldOut": [
+    "XXL"
+   ],
+   "measure": {
+    "kind": "top",
+    "rows": {
+     "S": [
+      24,
+      27,
+      22
+     ],
+     "M": [
+      25,
+      28,
+      22.5
+     ],
+     "L": [
+      26,
+      29,
+      23
+     ],
+     "XL": [
+      27,
+      30,
+      23.5
+     ],
+     "XXL": [
+      28,
+      31,
+      24
+     ]
+    },
+    "cols": [
+     "Chest (pit to pit)",
+     "Body length",
+     "Sleeve from shoulder"
+    ]
+   }
+  },
+  {
+   "handle": "test-pattern-tee",
+   "title": "Test Pattern Tee",
+   "sku": "SL-07-02",
+   "productType": "T-Shirt",
+   "priceRange": {
+    "minVariantPrice": {
+     "amount": "54.00",
+     "currencyCode": "USD"
+    }
+   },
+   "colour": "Black",
+   "units": 90,
+   "tau": 300,
+   "previewLeft": 52,
+   "description": "7.5 oz open-end jersey with a tight 1x1 collar that holds its shape. SMPTE bars across the chest, the drop number on the back neck. Cut a touch long so it sits right untucked.",
+   "details": [
+    "7.5 oz / 255 gsm 100% cotton jersey",
+    "1 in. ribbed collar",
+    "Water-based plastisol-free inks",
+    "Numbered back-neck print: ###/090",
+    "Cut, sewn and printed in Detroit, MI"
+   ],
+   "fit": {
+    "label": "Relaxed, slightly long",
+    "trueToSize": 84,
+    "small": 6,
+    "large": 10,
+    "reviews": 164,
+    "rating": 4.8,
+    "source": "Same blank as every Signal Loss tee since Drop 02"
+   },
+   "model": {
+    "name": "Dee",
+    "height": "5'7\"",
+    "weight": "130 lb",
+    "wears": "M"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "soldOut": [],
+   "measure": {
+    "kind": "top",
+    "rows": {
+     "S": [
+      20,
+      28,
+      8
+     ],
+     "M": [
+      21,
+      29,
+      8.5
+     ],
+     "L": [
+      22,
+      30,
+      9
+     ],
+     "XL": [
+      23,
+      31,
+      9.5
+     ],
+     "XXL": [
+      24,
+      32,
+      10
+     ]
+    },
+    "cols": [
+     "Chest (pit to pit)",
+     "Body length",
+     "Sleeve from shoulder"
+    ]
+   }
+  },
+  {
+   "handle": "off-air-work-jacket",
+   "title": "Off-Air Work Jacket",
+   "sku": "SL-07-03",
+   "productType": "Jacket",
+   "priceRange": {
+    "minVariantPrice": {
+     "amount": "198.00",
+     "currencyCode": "USD"
+    }
+   },
+   "colour": "Black duck",
+   "units": 40,
+   "tau": 240,
+   "previewLeft": 9,
+   "description": "12 oz cotton duck with a corduroy collar, two chest pockets and a quilted lining you notice in January. The broadcast-red bar tack on the left pocket is the only colour on it.",
+   "details": [
+    "12 oz cotton duck, enzyme washed",
+    "Quilted poly-fill lining, 80 g",
+    "Corduroy collar, metal shank buttons",
+    "Numbered inside label: ###/040",
+    "Sewn in Detroit, MI"
+   ],
+   "fit": {
+    "label": "Room for a hoodie under it",
+    "trueToSize": 71,
+    "small": 4,
+    "large": 25,
+    "reviews": 23,
+    "rating": 4.6,
+    "source": "Same pattern as Drop 04's Interference chore coat"
+   },
+   "model": {
+    "name": "Andre",
+    "height": "5'11\"",
+    "weight": "165 lb",
+    "wears": "M"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "S"
+   ],
+   "measure": {
+    "kind": "top",
+    "rows": {
+     "S": [
+      23,
+      27,
+      33
+     ],
+     "M": [
+      24,
+      28,
+      34
+     ],
+     "L": [
+      25,
+      29,
+      35
+     ],
+     "XL": [
+      26,
+      30,
+      36
+     ]
+    },
+    "cols": [
+     "Chest (pit to pit)",
+     "Body length",
+     "Sleeve from shoulder"
+    ]
+   }
+  },
+  {
+   "handle": "carrier-wave-cargo",
+   "title": "Carrier Wave Cargo",
+   "sku": "SL-07-04",
+   "productType": "Pants",
+   "priceRange": {
+    "minVariantPrice": {
+     "amount": "142.00",
+     "currencyCode": "USD"
+    }
+   },
+   "colour": "Static grey",
+   "units": 40,
+   "tau": 420,
+   "previewLeft": 17,
+   "description": "Brushed ripstop in static grey, wide through the thigh with a drawcord hem you can cinch over boots. The cargo flap carries a printed frequency scale, 88 to 108.",
+   "details": [
+    "8 oz cotton-nylon ripstop",
+    "Gusseted crotch, articulated knee",
+    "Drawcord hem, YKK fly",
+    "Numbered pocket bag: ###/040",
+    "Sewn in Detroit, MI"
+   ],
+   "fit": {
+    "label": "Wide leg, mid rise",
+    "trueToSize": 76,
+    "small": 16,
+    "large": 8,
+    "reviews": 31,
+    "rating": 4.5,
+    "source": "Same pattern as Drop 03's Low Power cargo"
+   },
+   "model": {
+    "name": "Dee",
+    "height": "5'7\"",
+    "weight": "130 lb",
+    "wears": "S"
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "measure": {
+    "kind": "bottom",
+    "rows": {
+     "XS": [
+      28,
+      30,
+      11.5
+     ],
+     "S": [
+      30,
+      31,
+      12
+     ],
+     "M": [
+      32,
+      31,
+      12.5
+     ],
+     "L": [
+      34,
+      32,
+      13
+     ],
+     "XL": [
+      36,
+      32,
+      13.5
+     ]
+    },
+    "cols": [
+     "Waist",
+     "Inseam",
+     "Leg opening"
+    ]
+   }
+  },
+  {
+   "handle": "313-khz-beanie",
+   "title": "313 kHz Beanie",
+   "sku": "SL-07-05",
+   "productType": "Headwear",
+   "priceRange": {
+    "minVariantPrice": {
+     "amount": "38.00",
+     "currencyCode": "USD"
+    }
+   },
+   "colour": "Broadcast red",
+   "units": 30,
+   "tau": 200,
+   "previewLeft": 6,
+   "description": "Merino-blend rib knit, double layer, cuffed. A woven 313 kHz label on the fold. Knit in Michigan from a yarn we can actually see in daylight.",
+   "details": [
+    "70% merino wool, 30% nylon",
+    "Double-layer 2x2 rib",
+    "Woven label on cuff",
+    "Numbered hang tag: ###/030",
+    "Knit in Michigan"
+   ],
+   "fit": {
+    "label": "One size, snug",
+    "trueToSize": 92,
+    "small": 5,
+    "large": 3,
+    "reviews": 27,
+    "rating": 4.9,
+    "source": "Same knit as Drop 06's Black Ice beanie"
+   },
+   "model": {
+    "name": "Dee",
+    "height": "5'7\"",
+    "weight": "130 lb",
+    "wears": "One size"
+   },
+   "sizes": [
+    "One size"
+   ],
+   "soldOut": [],
+   "measure": {
+    "kind": "hat",
+    "rows": {
+     "One size": [
+      9.5,
+      8.5,
+      3
+     ]
+    },
+    "cols": [
+     "Height (uncuffed)",
+     "Width flat",
+     "Cuff"
+    ]
+   }
+  },
+  {
+   "handle": "station-id-long-sleeve",
+   "title": "Station ID Long Sleeve",
+   "sku": "SL-07-06",
+   "productType": "Long Sleeve",
+   "priceRange": {
+    "minVariantPrice": {
+     "amount": "68.00",
+     "currencyCode": "USD"
+    }
+   },
+   "colour": "Bone",
+   "units": 20,
+   "tau": 150,
+   "previewLeft": 3,
+   "description": "The tee blank with long sleeves and a station ID running down the left arm: WSL 313, DETROIT, SIGN-OFF 03:12. Twenty made. That's not a tactic, it's how many we could print before Friday.",
+   "details": [
+    "7.5 oz / 255 gsm 100% cotton jersey",
+    "Rib cuffs, 1 in. collar",
+    "Sleeve print, water-based",
+    "Numbered back-neck print: ###/020",
+    "Cut, sewn and printed in Detroit, MI"
+   ],
+   "fit": {
+    "label": "Relaxed, slightly long",
+    "trueToSize": 84,
+    "small": 6,
+    "large": 10,
+    "reviews": 164,
+    "rating": 4.8,
+    "source": "Same blank as the Test Pattern Tee"
+   },
+   "model": {
+    "name": "Marcus",
+    "height": "6'1\"",
+    "weight": "175 lb",
+    "wears": "L"
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "measure": {
+    "kind": "top",
+    "rows": {
+     "S": [
+      20,
+      28,
+      33
+     ],
+     "M": [
+      21,
+      29,
+      34
+     ],
+     "L": [
+      22,
+      30,
+      35
+     ],
+     "XL": [
+      23,
+      31,
+      36
+     ]
+    },
+    "cols": [
+     "Chest (pit to pit)",
+     "Body length",
+     "Sleeve from shoulder"
+    ]
+   }
+  }
+ ],
+ "archive": [
+  {
+   "number": "06",
+   "title": "Black Ice",
+   "date": "2026-11-13",
+   "units": 300,
+   "soldOutIn": "1:54",
+   "note": "The beanie went first, in 48 seconds. We knit more for Drop 07 because of it."
+  },
+  {
+   "number": "05",
+   "title": "Night Shift",
+   "date": "2026-10-09",
+   "units": 300,
+   "soldOutIn": "3:05",
+   "note": "Hoodie blank we still use. 58 reviews and counting."
+  },
+  {
+   "number": "04",
+   "title": "Interference",
+   "date": "2026-09-11",
+   "units": 300,
+   "soldOutIn": "7:31",
+   "note": "First jacket. The chore coat pattern became the Off-Air."
+  },
+  {
+   "number": "03",
+   "title": "Low Power",
+   "date": "2026-08-14",
+   "units": 300,
+   "soldOutIn": "2:58",
+   "note": "Cargo debut. People asked for a wider leg; they got one."
+  },
+  {
+   "number": "02",
+   "title": "Woodward Static",
+   "date": "2026-07-10",
+   "units": 300,
+   "soldOutIn": "11:47",
+   "note": "The tee blank that's been in every drop since."
+  },
+  {
+   "number": "01",
+   "title": "First Transmission",
+   "date": "2026-06-12",
+   "units": 300,
+   "soldOutIn": "4:12",
+   "note": "Printed in a garage off Conant. Took us four hours to pack."
+  }
+ ],
+ "stations": [
+  {
+   "freq": 88.1,
+   "place": "Michigan Central",
+   "time": "Sun 6:40 AM",
+   "img": "lb-1",
+   "fy": 0.15
+  },
+  {
+   "freq": 91.9,
+   "place": "Under the Ambassador Bridge",
+   "time": "Thu 1:15 AM",
+   "img": "lb-2"
+  },
+  {
+   "freq": 96.3,
+   "place": "Eastern Market, Shed 3",
+   "time": "Fri 11:20 PM",
+   "img": "lb-3"
+  },
+  {
+   "freq": 99.5,
+   "place": "People Mover, Times Square",
+   "time": "Tue 9:25 PM",
+   "img": "lb-4"
+  },
+  {
+   "freq": 101.9,
+   "place": "Dequindre Cut",
+   "time": "Wed 1:02 AM",
+   "img": "lb-5",
+   "fy": 0.3
+  },
+  {
+   "freq": 106.7,
+   "place": "Belle Isle, off-season",
+   "time": "Mon 6:15 AM",
+   "img": "lb-6"
+  }
+ ],
+ "addons": [
+  {
+   "handle": "static-crew-socks",
+   "title": "Static Crew Socks",
+   "sku": "SL-07-A1",
+   "productType": "Socks",
+   "colour": "Bone / static",
+   "price": 18,
+   "variants": [
+    [
+     "1 pair",
+     18
+    ],
+    [
+     "2-pack",
+     32
+    ]
+   ],
+   "blurb": "Heavy terry crew socks knit with a TV-static jacquard. The 2-pack saves $4.",
+   "units": 120
+  },
+  {
+   "handle": "dead-air-tote",
+   "title": "Dead Air Tote",
+   "sku": "SL-07-A2",
+   "productType": "Bag",
+   "colour": "Natural canvas",
+   "price": 28,
+   "variants": [
+    [
+     "One size",
+     28
+    ]
+   ],
+   "blurb": "16 oz canvas, SMPTE bars on the front, big enough for a hoodie and a laptop.",
+   "units": 80
+  },
+  {
+   "handle": "station-sticker-pack",
+   "title": "Station Sticker Pack",
+   "sku": "SL-07-A3",
+   "productType": "Stickers",
+   "colour": "6 vinyl stickers",
+   "price": 8,
+   "variants": [
+    [
+     "One size",
+     8
+    ]
+   ],
+   "blurb": "Six die-cut vinyl stickers: the dial, the bars, the 313 kHz tag.",
+   "units": 300
+  }
+ ],
+ "pairs": {
+  "dead-air-hoodie": [
+   "carrier-wave-cargo",
+   "313-khz-beanie",
+   "static-crew-socks"
+  ],
+  "test-pattern-tee": [
+   "carrier-wave-cargo",
+   "static-crew-socks",
+   "station-sticker-pack"
+  ],
+  "off-air-work-jacket": [
+   "dead-air-hoodie",
+   "313-khz-beanie",
+   "static-crew-socks"
+  ],
+  "carrier-wave-cargo": [
+   "dead-air-hoodie",
+   "test-pattern-tee",
+   "static-crew-socks"
+  ],
+  "313-khz-beanie": [
+   "dead-air-hoodie",
+   "static-crew-socks",
+   "station-sticker-pack"
+  ],
+  "station-id-long-sleeve": [
+   "carrier-wave-cargo",
+   "313-khz-beanie",
+   "static-crew-socks"
+  ]
+ },
+ "bundles": {
+  "dead-air-hoodie": {
+   "title": "The Dead Air fit",
+   "items": [
+    "dead-air-hoodie",
+    "carrier-wave-cargo",
+    "313-khz-beanie"
+   ],
+   "percent": 10
+  },
+  "test-pattern-tee": {
+   "title": "The test-card fit",
+   "items": [
+    "test-pattern-tee",
+    "carrier-wave-cargo",
+    "static-crew-socks"
+   ],
+   "percent": 10
+  },
+  "off-air-work-jacket": {
+   "title": "The off-air layer",
+   "items": [
+    "off-air-work-jacket",
+    "dead-air-hoodie",
+    "313-khz-beanie"
+   ],
+   "percent": 10
+  },
+  "carrier-wave-cargo": {
+   "title": "The Dead Air fit",
+   "items": [
+    "dead-air-hoodie",
+    "carrier-wave-cargo",
+    "313-khz-beanie"
+   ],
+   "percent": 10
+  },
+  "313-khz-beanie": {
+   "title": "The Dead Air fit",
+   "items": [
+    "dead-air-hoodie",
+    "carrier-wave-cargo",
+    "313-khz-beanie"
+   ],
+   "percent": 10
+  },
+  "station-id-long-sleeve": {
+   "title": "The station fit",
+   "items": [
+    "station-id-long-sleeve",
+    "carrier-wave-cargo",
+    "313-khz-beanie"
+   ],
+   "percent": 10
+  }
+ },
+ "postAdd": {
+  "default": "static-crew-socks",
+  "313-khz-beanie": "dead-air-tote",
+  "static-crew-socks": "station-sticker-pack"
+ },
+ "downsell": {
+  "minPrice": 100,
+  "apparel": "test-pattern-tee",
+  "entry": "station-sticker-pack"
+ },
+ "fallback": {
+  "dead-air-hoodie": "test-pattern-tee",
+  "off-air-work-jacket": "dead-air-hoodie",
+  "carrier-wave-cargo": "test-pattern-tee",
+  "station-id-long-sleeve": "test-pattern-tee",
+  "test-pattern-tee": "station-sticker-pack",
+  "313-khz-beanie": "station-sticker-pack"
+ },
+ "nextDrop": {
+  "number": "08",
+  "title": "Skip Zone",
+  "startsAt": "2027-01-15T17:00:00Z",
+  "label": "Fri Jan 15, 12:00 ET"
+ },
+ "rewards": {
+  "tiers": [
+   {
+    "at": 100,
+    "label": "free shipping",
+    "short": "Free shipping"
+   },
+   {
+    "at": 175,
+    "label": "the free sticker pack",
+    "short": "Stickers",
+    "gift": "station-sticker-pack"
+   },
+   {
+    "at": 300,
+    "label": "10% off the bag",
+    "short": "10% off",
+    "percent": 10
+   }
+  ],
+  "shipFlat": 8
+ },
+ "shipping": {
+  "tz": "America/New_York",
+  "cutoff": 14,
+  "holidays": [
+   "2026-11-26",
+   "2026-12-25",
+   "2027-01-01",
+   "2027-01-18",
+   "2027-02-15",
+   "2027-05-31"
+  ]
+ },
+ "lowStock": 6,
+ "badges": {
+  "dead-air-hoodie": "Most requested",
+  "static-crew-socks": "Core"
+ },
+ "shares": {
+  "28": 0.15,
+  "30": 0.25,
+  "32": 0.3,
+  "34": 0.2,
+  "36": 0.1,
+  "S": 0.16,
+  "M": 0.3,
+  "L": 0.28,
+  "XL": 0.18,
+  "XXL": 0.08,
+  "S/M": 0.5,
+  "M/L": 0.5,
+  "L/XL": 0.5,
+  "One size": 1
+ }
+}

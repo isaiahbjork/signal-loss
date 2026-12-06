@@ -1,0 +1,52 @@
+{%- comment -%}
+  The archive as a sell-out log: one article per past drop. Metafields: custom.drop_number, custom.sold_out_in ("1:54").
+  The red bar is scaled to the slowest sell-out on the page. Open a row for the article's "what we changed after".
+{%- endcomment -%}
+{%- liquid
+  assign maxs = 1
+  for article in blog.articles
+    assign t = article.metafields.custom.sold_out_in.value | default: '0:00'
+    assign parts = t | split: ':'
+    assign secs = parts[0] | times: 60 | plus: parts[1]
+    if secs > maxs
+      assign maxs = secs
+    endif
+  endfor
+-%}
+<section class="wrap arc" aria-labelledby="arc-h">
+  <p class="mono label">{{ section.settings.label | escape }}</p><h1 id="arc-h" class="h-xl">{{ blog.title | escape }}</h1>
+  {%- if section.settings.lede != blank -%}<p class="coll__lede">{{ section.settings.lede | escape }}</p>{%- endif -%}
+  <div class="arc__cols mono" aria-hidden="true"><span>Drop</span><span></span><span></span><span>Went on air</span><span>Sold out in</span></div>
+  {%- paginate blog.articles by 24 -%}
+    <ol class="arc__log">
+      {%- for article in blog.articles -%}
+        {%- liquid
+          assign t = article.metafields.custom.sold_out_in.value | default: '—'
+          assign parts = t | split: ':'
+          assign secs = parts[0] | times: 60 | plus: parts[1]
+          assign ratio = secs | times: 1.0 | divided_by: maxs
+        -%}
+        <li class="arc__row"><details><summary>
+          <span class="arc__n">{{ article.metafields.custom.drop_number.value | default: forloop.index }}</span>
+          <span class="arc__thumb" aria-hidden="true">{%- if article.image -%}{{ article.image | image_url: width: 240 | image_tag: sizes: '80px', loading: 'lazy', alt: '' }}{%- endif -%}</span>
+          <span class="arc__name"><span class="arc__t">{{ article.title | escape }}</span><span class="mono small">{{ settings.drop_units }} units, numbered</span></span>
+          <span class="arc__date mono">{{ article.published_at | date: '%a, %b %-d, %Y' }}</span>
+          <span class="arc__time"><b class="mono" aria-hidden="true">{{ t }}</b><span class="sr-only">Sold out in {{ t }}.</span><span class="arc__bar" style="--t: {{ ratio | round: 3 }}" aria-hidden="true"></span></span>
+          <span class="arc__plus" aria-hidden="true"></span>
+        </summary>
+        <div class="arc__more">{%- if article.image -%}<div class="arc__img">{{ article.image | image_url: width: 800 | image_tag: widths: '240, 480, 800', sizes: '(min-width: 900px) 240px, 40vw', loading: 'lazy', alt: article.title }}</div>{%- endif -%}<div><p class="mono label">What we changed after</p><div class="arc__note">{{ article.excerpt_or_content }}</div><p class="small"><a href="{{ article.url }}">The full story</a></p></div></div>
+        </details></li>
+      {%- endfor -%}
+    </ol>
+    {%- if paginate.pages > 1 -%}<nav class="mono" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{
+  "name": "Archive (sell-out log)",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Archive" },
+    { "type": "text", "id": "lede", "label": "Intro", "default": "Every drop we've done, how long it lasted and what we changed after. Nothing here comes back; the patterns sometimes do." }
+  ]
+}
+{% endschema %}

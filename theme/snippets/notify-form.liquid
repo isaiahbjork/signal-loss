@@ -1,0 +1,30 @@
+{%- comment -%}
+  Drop notify: a real Shopify customer form. Contacts are tagged "drop-notify" so a flow / SMS app can send the one text.
+  One line: Text / Email as a text toggle, an underlined field, one button. Accepts: id, compact (boolean: no sub line)
+  Shopify's customer form needs an email address, so the Text option only shows once an SMS app is connected
+  (Theme settings > Drop > "Text sign-ups"); until then it is one email field.
+{%- endcomment -%}
+{%- assign fid = id | default: 'nt' -%}
+{%- assign form_id = fid | append: '-notify' -%}
+{%- form 'customer', id: form_id, class: 'notify', data-notify-shopify: '', novalidate: 'novalidate' -%}
+  <input type="hidden" name="contact[tags]" value="drop-notify,drop-{{ settings.drop_number }}">
+  {%- assign sms = settings.notify_sms -%}
+  <p class="notify__title" id="{{ fid }}-t">{% if compact %}{{ 'notify.title' | t }}{% else %}<span class="sr-only">{{ 'notify.title' | t }}. </span><span class="notify__sub">{% if sms %}{{ 'notify.sub' | t }}{% else %}{{ 'notify.sub_email' | t }}{% endif %}</span>{% endif %}</p>
+  <div class="notify__row">
+    {%- if sms -%}
+    <fieldset class="notify__switch"><legend class="sr-only">Notify me by</legend>
+      <label><input type="radio" name="{{ fid }}-via" value="sms" checked data-via><span>Text</span></label><label><input type="radio" name="{{ fid }}-via" value="email" data-via><span>Email</span></label>
+    </fieldset>
+    <label class="sr-only" for="{{ fid }}-input" data-notify-label>{{ 'notify.mobile' | t }}</label>
+    <input class="notify__input" id="{{ fid }}-input" name="contact[phone]" type="tel" inputmode="tel" autocomplete="tel" placeholder="(313) 555-0107" required aria-describedby="{{ fid }}-msg" data-notify-input>
+    {%- else -%}
+    <label class="sr-only" for="{{ fid }}-input" data-notify-label>{{ 'notify.email' | t }}</label>
+    <input class="notify__input notify__input--email" id="{{ fid }}-input" name="contact[email]" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="{{ fid }}-msg" data-notify-input>
+    {%- endif -%}
+    <button class="btn btn--red" type="submit">{{ 'notify.submit' | t }}</button>
+  </div>
+  <p class="notify__msg mono" id="{{ fid }}-msg" aria-live="polite" data-notify-msg>
+    {%- if form.posted_successfully? -%}{{ 'notify.ok' | t }}{%- endif -%}
+    {%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}
+  </p>
+{%- endform -%}

@@ -1,0 +1,60 @@
+{
+  "current": {
+    "drop_start": "2026-12-11T17:00:00Z",
+    "drop_label": "Fri Dec 11, 12:00 ET",
+    "drop_number": "07",
+    "drop_title": "Dead Air",
+    "drop_units": 300,
+    "limit_per_customer": 2,
+    "drop_preview_state": "auto",
+    "color_black": "#0A0A0A",
+    "color_bone": "#EDEAE3",
+    "color_accent": "#FF2A1F",
+    "ship_from": "Detroit, MI 48207",
+    "cutoff_hour": 14,
+    "drop_end": "2026-12-14T04:59:00Z",
+    "next_drop_number": "08",
+    "next_drop_label": "Fri Jan 15, 12:00 ET",
+    "ship_tz": "America/New_York",
+    "ship_holidays": "2026-11-26\n2026-12-25\n2027-01-01\n2027-01-18\n2027-02-15\n2027-05-31",
+    "ship_flat": 8,
+    "tier1_amount": 100,
+    "tier1_label": "free shipping",
+    "tier1_short": "Free shipping",
+    "tier2_amount": 175,
+    "tier2_label": "the free sticker pack",
+    "tier2_short": "Stickers",
+    "gift_product": "station-sticker-pack",
+    "tier3_amount": 300,
+    "tier3_label": "10% off the bag",
+    "tier3_short": "10% off",
+    "tier3_percent": 10,
+    "addon_products": [
+      "static-crew-socks",
+      "dead-air-tote",
+      "station-sticker-pack"
+    ],
+    "post_add_default": "static-crew-socks",
+    "downsell_min": 100,
+    "downsell_apparel": "test-pattern-tee",
+    "downsell_entry": "station-sticker-pack",
+    "low_stock_threshold": 6,
+    "exit_offer": true,
+    "exit_heading": "Get the drop-day text.",
+    "exit_text": "One message at 11:55 ET on drop day, five minutes before checkout opens. Text-list members get the sticker pack free in their first order.",
+    "bundle_title": "The Dead Air fit",
+    "bundle_products": [
+      "dead-air-hoodie",
+      "carrier-wave-cargo",
+      "313-khz-beanie"
+    ],
+    "bundle_percent": 10,
+    "drop_collection": "drop-07-dead-air",
+    "notify_page": "get-the-text"
+  },
+  "presets": {
+    "Default": {
+      "drop_start": "2026-12-11T17:00:00Z"
+    }
+  }
+}

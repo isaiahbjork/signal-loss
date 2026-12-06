@@ -1,0 +1,19 @@
+{%- comment -%} Past drops from the "archive" blog. Article metafield custom.sold_out_in (e.g. "1:54") drives the stamp. {%- endcomment -%}
+{%- assign archive = section.settings.blog -%}
+<section class="archive-strip" aria-labelledby="arc-t-{{ section.id }}"><div class="wrap">
+  <div class="sec-head"><h2 id="arc-t-{{ section.id }}" class="h-lg">{{ section.settings.heading | escape }}</h2><p class="sec-head__meta mono">{{ archive.articles_count }} drops, none restocked <span class="drag-cue" aria-hidden="true">← drag →</span></p></div></div>
+  <div class="archive-strip__row" role="region" aria-label="Past drops, scroll sideways" tabindex="0">
+    {%- for article in archive.articles limit: 8 -%}
+      {%- assign t = article.metafields.custom.sold_out_in.value | default: '—' -%}
+      <article class="arc-card">{%- if article.image -%}<div class="arc-card__img">{{ article.image | image_url: width: 800 | image_tag: widths: '480, 800', sizes: '(min-width: 900px) 22vw, 70vw', loading: 'lazy', alt: article.title }}</div>{%- endif -%}<p class="arc-card__n">{{ article.metafields.custom.drop_number.value | default: forloop.index }}</p><h3 class="arc-card__t"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3><p class="mono small arc-card__d">{{ article.published_at | date: '%b %-d, %Y' }}</p><p class="arc-card__out mono"><span aria-hidden="true">Sold out in</span><b aria-hidden="true">{{ t }}</b><span class="sr-only">Sold out in {{ t }}.</span></p><p class="small arc-card__note">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p></article>
+    {%- endfor -%}
+    {%- if archive -%}<a class="arc-card arc-card--more" href="{{ archive.url }}" draggable="false"><span class="h-sm">The full log</span><span class="arr" aria-hidden="true">→</span></a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Archive strip",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Off air" }, { "type": "blog", "id": "blog", "label": "Archive blog" } ],
+  "presets": [ { "name": "Archive strip" } ]
+}
+{% endschema %}

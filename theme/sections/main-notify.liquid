@@ -1,0 +1,37 @@
+<section class="wrap nt" aria-labelledby="nt-h">
+  <p class="mono label">Drop {{ settings.drop_number }} / {{ settings.drop_label }}</p>
+  <h1 id="nt-h" class="h-xl">{{ page.title | escape }}</h1>
+  <div class="nt__grid"><div>{% render 'notify-form', id: 'pg' %}
+    {%- if section.settings.message != blank -%}
+      <div class="nt__msg"><p class="mono label">{{ section.settings.message_label | escape }}</p><ol class="log"><li><span class="log__t mono">{{ section.settings.message_time | escape }}</span><p class="mono nt__sms">{{ section.settings.message | escape }}</p></li></ol>{%- if section.settings.message_note != blank -%}<p class="small muted">{{ section.settings.message_note | escape }}</p>{%- endif -%}</div>
+    {%- endif -%}
+  </div><div class="nt__raffle">{{ page.content }}
+    {%- if section.settings.raffle -%}
+      {%- comment -%} A real Shopify customer form: entries become customers tagged raffle + raffle-<size> + drop-NN (ZIP added as a zip-NNNNN tag). {%- endcomment -%}
+      {%- form 'customer', id: 'raffle-form', class: 'raffle', data-raffle: '', data-raffle-shopify: '', novalidate: 'novalidate' -%}
+        <input type="hidden" name="contact[tags]" value="raffle,raffle-{{ section.settings.raffle_size | handleize }},drop-{{ settings.drop_number }}" data-raffle-tags>
+        <p class="small"><span class="red">*</span> marks required fields.</p>
+        <label for="rf-name">Name <span class="red" aria-hidden="true">*</span><span class="sr-only">(required)</span></label><input id="rf-name" name="contact[first_name]" autocomplete="name" required>
+        <label for="rf-email">Email <span class="red" aria-hidden="true">*</span><span class="sr-only">(required)</span></label><input id="rf-email" name="contact[email]" type="email" autocomplete="email" required>
+        <label for="rf-zip">ZIP code <span class="muted small">(optional, helps us spot bots)</span></label><input id="rf-zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" data-raffle-zip>
+        <button class="btn btn--red" type="submit">Enter the raffle</button>
+        <p class="mono small" aria-live="polite" data-raffle-msg data-ok="{{ section.settings.raffle_ok | escape }}">{%- if form.posted_successfully? -%}{{ section.settings.raffle_ok | escape }}{%- endif -%}{%- if form.errors -%}{{ form.errors | default_errors }}{%- endif -%}</p>
+      {%- endform -%}
+    {%- endif -%}
+  </div></div>
+</section>
+{% schema %}
+{
+  "name": "Notify + raffle",
+  "settings": [
+    { "type": "text", "id": "message_label", "label": "Message label", "default": "The whole message" },
+    { "type": "text", "id": "message_time", "label": "When it goes out", "default": "11:55 ET" },
+    { "type": "textarea", "id": "message", "label": "The text, word for word", "default": "SIGNAL LOSS: Drop 07 “Dead Air” is on air in 5 min. 300 numbered units, limit 2. Reply STOP to leave." },
+    { "type": "text", "id": "message_note", "label": "Note under it", "default": "One a drop. No sale texts, no “we miss you”. Reply STOP and it stops." },
+    { "type": "header", "content": "Raffle" },
+    { "type": "checkbox", "id": "raffle", "label": "Show the raffle entry form (under the page content)", "default": true },
+    { "type": "text", "id": "raffle_size", "label": "Raffle size (tags entries raffle-<size>)", "default": "XXL" },
+    { "type": "text", "id": "raffle_ok", "label": "Message after entering", "default": "Entered. Winners hear back Thu Dec 10 by 8:00 PM ET." }
+  ]
+}
+{% endschema %}

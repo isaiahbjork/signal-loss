@@ -1,0 +1,30 @@
+{%- comment -%}
+  Size guide body: garment diagram + measurement table from product.metafields.custom.size_chart (JSON):
+  { "kind": "top|bottom|hat", "cols": ["Chest (pit to pit)", ...], "rows": { "S": [24, 27, 22], ... } }
+  Accepts: product
+{%- endcomment -%}
+{%- assign chart = product.metafields.custom.size_chart.value -%}
+{%- assign model_size = product.metafields.custom.model_size.value -%}
+<div class="guide" data-guide-body>
+  <div class="guide__unit" role="group" aria-label="Units"><button type="button" class="textbtn" data-unit="in" aria-pressed="true">Inches</button><button type="button" class="textbtn" data-unit="cm" aria-pressed="false">Centimetres</button></div>
+  {%- case chart.kind -%}
+    {%- when 'bottom' -%}
+      <svg class="measure" viewBox="0 0 320 360" role="img" aria-label="Pants measured flat: waist, inseam, leg opening"><defs><marker id="ah-{{ product.id }}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#C21A11"/></marker></defs><path d="M90 20 L230 20 L236 120 L262 340 L176 344 L160 130 L144 344 L58 340 L84 120 Z" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="#C21A11" stroke-width="2.5"><path d="M92 36 L228 36" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/><path d="M168 140 L172 336" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/><path d="M62 352 L140 352" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/></g><text x="154" y="58" class="m-label">A</text><text x="182" y="240" class="m-label">B</text><text x="96" y="346" class="m-label">C</text></svg>
+    {%- when 'hat' -%}
+      <svg class="measure" viewBox="0 0 320 360" role="img" aria-label="Beanie measured flat: height, width, cuff"><defs><marker id="ah-{{ product.id }}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#C21A11"/></marker></defs><path d="M90 300 L90 120 C90 40 230 40 230 120 L230 300 Z" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="#C21A11" stroke-width="2.5"><path d="M254 60 L254 300" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/><path d="M92 320 L228 320" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/><path d="M70 242 L70 298" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/></g><text x="262" y="186" class="m-label">A</text><text x="154" y="344" class="m-label">B</text><text x="48" y="276" class="m-label">C</text></svg>
+    {%- else -%}
+      <svg class="measure" viewBox="0 0 320 360" role="img" aria-label="Top measured flat: chest pit to pit, body length, sleeve"><defs><marker id="ah-{{ product.id }}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#C21A11"/></marker></defs><path d="M120 40 L80 52 L42 120 C30 190 24 250 22 300 L56 302 C62 250 70 190 86 132 L88 330 L232 330 L234 132 C250 190 258 250 264 302 L298 300 C296 250 290 190 278 120 L240 52 L200 40 C190 62 175 72 160 72 C145 72 130 62 120 40 Z" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="#C21A11" stroke-width="2.5"><path d="M92 150 L228 150" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/><path d="M250 50 L250 328" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/><path d="M84 60 L40 296" marker-start="url(#ah-{{ product.id }})" marker-end="url(#ah-{{ product.id }})"/></g><text x="156" y="142" class="m-label">A</text><text x="258" y="196" class="m-label">B</text><text x="40" y="180" class="m-label">C</text></svg>
+  {%- endcase -%}
+  {%- if chart.rows -%}
+    <table class="guide__table mono">
+      <caption class="sr-only">{{ product.title | escape }} garment measurements, laid flat</caption>
+      <thead><tr><th scope="col">Size</th>{%- for col in chart.cols -%}<th scope="col"><span class="red">{% cycle 'A', 'B', 'C' %}</span> {{ col | escape }}</th>{%- endfor -%}</tr></thead>
+      <tbody>
+        {%- for row in chart.rows -%}
+          <tr{% if row[0] == model_size %} class="is-model"{% endif %}><th scope="row">{{ row[0] }}</th>{%- for n in row[1] -%}<td data-in="{{ n }}">{{ n }}</td>{%- endfor -%}</tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  {%- endif -%}
+  <p class="small">Measured flat on the garment, not the body.</p>
+</div>

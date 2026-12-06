@@ -1,0 +1,10 @@
+<section class="wrap nf" aria-labelledby="nf-h">
+  {% render 'smpte-bars', class: 'nf__bars' %}
+  <p class="mono label red">Error 404 · No carrier</p>
+  <h1 id="nf-h" class="h-xl">Dead air.</h1>
+  <p class="coll__lede">{{ section.settings.text | escape }}</p>
+  <p class="nf__links"><a class="btn btn--red" href="{{ routes.root_url }}">Back to the drop</a> <a class="btn btn--ghost" href="{{ routes.all_products_collection_url }}">Browse everything</a></p>
+</section>
+{% schema %}
+{ "name": "404", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Whatever was broadcasting at this address signed off. It might have been a sold-out piece; those leave the store for good." } ] }
+{% endschema %}

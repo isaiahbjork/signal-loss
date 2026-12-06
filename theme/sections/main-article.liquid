@@ -1,0 +1,10 @@
+<article class="wrap about" aria-labelledby="ar-h">
+  <p class="mono label red">Drop {{ article.metafields.custom.drop_number.value }} · {{ article.published_at | date: '%b %-d, %Y' }}</p>
+  <h1 id="ar-h" class="h-xl">{{ article.title | escape }}</h1>
+  {%- if article.image -%}{{ article.image | image_url: width: 1600 | image_tag: widths: '800, 1200, 1600', sizes: '100vw', loading: 'eager' }}{%- endif -%}
+  <div class="about__text">{{ article.content }}</div>
+  <p class="arc__out mono">Sold out in {{ article.metafields.custom.sold_out_in.value }}</p>
+</article>
+{% schema %}
+{ "name": "Archive entry" }
+{% endschema %}

@@ -1,0 +1,48 @@
+<section class="coll wrap" aria-labelledby="coll-t">
+  <div class="coll__head"><h1 id="coll-t" class="h-xl">{{ collection.title | escape | replace: ' / ', ' <span class="coll__slash">/</span> ' }}</h1>{% if collection.description != blank %}<div class="coll__lede">{{ collection.description }}</div>{% endif %}</div>
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="coll__bar">
+      {%- comment -%}
+        Type filters (Tops, Bottoms, Outerwear, Headwear, Add-ons) run in the page: six pieces don't need a search box.
+        Grouped from product.type by snippets/type-group. Shown when the page has two or more groups.
+      {%- endcomment -%}
+      {%- liquid
+        assign seen = ''
+        for product in collection.products
+          capture g
+            render 'type-group', t: product.type
+          endcapture
+          assign seen = seen | append: g | append: ','
+        endfor
+        assign seen_list = seen | split: ','
+        assign groups = 'tops,bottoms,outerwear,headwear,extras' | split: ','
+        assign labels = 'Tops,Bottoms,Outerwear,Headwear,Add-ons' | split: ','
+        assign n_groups = 0
+        for g in groups
+          if seen_list contains g
+            assign n_groups = n_groups | plus: 1
+          endif
+        endfor
+      -%}
+      {%- if n_groups > 1 -%}
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" class="filters__b" data-filter="all" aria-pressed="true">All <span class="mono">{{ collection.products.size }}</span></button>
+          {%- for g in groups -%}
+            {%- assign c = 0 -%}{%- for x in seen_list -%}{%- if x == g -%}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor -%}
+            {%- if c > 0 -%}<button type="button" class="filters__b" data-filter="{{ g }}" aria-pressed="false">{{ labels[forloop.index0] }} <span class="mono">{{ c }}</span></button>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <p class="coll__count mono" aria-live="polite"><span data-count>{{ collection.products.size }} piece{% if collection.products.size != 1 %}s{% endif %}</span>{% if collection.handle == settings.drop_collection.handle %} · <span data-when="pre">unlocks {{ settings.drop_label }}</span><span data-when="live"><b data-drop-left>{{ settings.drop_units }}</b> / {{ settings.drop_units }} left</span>{% endif %}</p>
+    </div>
+    <h2 class="sr-only">Pieces</h2>
+    <div class="grid-cards" data-coll-grid data-units-refresh data-section-id="{{ section.id }}">
+      {%- for product in collection.products -%}{%- capture g -%}{% render 'type-group', t: product.type %}{%- endcapture -%}{% render 'product-card', product: product, type: g %}{%- endfor -%}
+    </div>
+    {%- if collection.products.size == 0 -%}<div class="empty"><p class="h-sm">Nothing on this frequency.</p><p class="muted">No pieces match. <a href="{{ collection.url }}">Clear filters</a>.</p></div>{%- endif -%}
+    {%- if paginate.pages > 1 -%}<nav class="mono" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Collection grid", "settings": [ { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 12 } ] }
+{% endschema %}

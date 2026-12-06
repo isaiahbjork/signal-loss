@@ -1,0 +1,23 @@
+<section class="manifesto" aria-labelledby="man-t-{{ section.id }}"><div class="wrap manifesto__grid">
+  <h2 id="man-t-{{ section.id }}" class="manifesto__k mono red">{{ section.settings.label | escape }}</h2>
+  <p class="manifesto__text" data-typeon>{{ section.settings.text | escape }}</p>
+  {%- if section.settings.link != blank -%}<p class="manifesto__more"><a class="link-arrow" href="{{ section.settings.link }}">{{ section.settings.link_text | escape }} <span class="arr" aria-hidden="true">→</span></a></p>{%- endif -%}
+  {%- if section.settings.show_figure -%}
+    <figure class="manifesto__fig">{%- if section.settings.image -%}{{ section.settings.image | image_url: width: 900 | image_tag: widths: '480, 800, 900', sizes: '(min-width: 900px) 30vw, 60vw', loading: 'lazy' }}{%- else -%}<img src="{{ 'manifesto-tag-800.webp' | asset_url }}" width="800" height="1000" alt="The woven tag at the hem of a Dead Air Hoodie, numbered 041 of 080, under the two-colour front print" loading="lazy" decoding="async">{%- endif -%}<figcaption class="mono">{{ section.settings.caption | escape }}</figcaption></figure>
+  {%- endif -%}
+</div></section>
+{% schema %}
+{
+  "name": "Manifesto",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "The 313 / Transmission" },
+    { "type": "textarea", "id": "text", "label": "Text (types on)", "default": "A garage off Conant, one screen, and a radio that lost the station every night after three. Every drop is 300 units, numbered by hand, and when the signal drops, the drop is over." },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "link_text", "label": "Link text", "default": "Who makes it, and the six stations on the map" },
+    { "type": "checkbox", "id": "show_figure", "label": "Show the figure", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Figure photo (4:5)", "info": "Empty = the bundled numbered-tag close-up." },
+    { "type": "text", "id": "caption", "label": "Figure caption", "default": "Fig. 2, 041/080. Every tag is numbered at packing." }
+  ],
+  "presets": [ { "name": "Manifesto" } ]
+}
+{% endschema %}

@@ -1,0 +1,3 @@
+<section class="wrap arc"><h1 class="h-xl">{{ order.name }}</h1><p class="mono">{{ order.created_at | date: '%b %-d, %Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+<ul class="arc__list">{%- for item in order.line_items -%}<li class="arc__item"><p class="mono">{{ item.quantity }}×</p><div>{{ item.title | escape }}</div><p class="mono">{{ item.final_line_price | money }}</p></li>{%- endfor -%}</ul>
+<p class="mono">Total {{ order.total_price | money }}</p></section>

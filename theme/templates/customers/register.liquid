@@ -1,0 +1,8 @@
+<section class="wrap nt"><h1 class="h-xl">{{ 'customer.register' | t }}</h1>
+{%- form 'create_customer', class: 'raffle' -%}
+  {{ form.errors | default_errors }}
+  <label for="r-first">{{ 'customer.first_name' | t }} <span class="muted small">(optional)</span></label><input id="r-first" name="customer[first_name]" autocomplete="given-name">
+  <label for="r-email">{{ 'customer.email' | t }}</label><input id="r-email" type="email" name="customer[email]" autocomplete="email" required>
+  <label for="r-pw">{{ 'customer.password' | t }}</label><input id="r-pw" type="password" name="customer[password]" autocomplete="new-password" required>
+  <button class="btn btn--red" type="submit">{{ 'customer.register' | t }}</button>
+{%- endform -%}</section>

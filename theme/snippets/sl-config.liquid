@@ -1,0 +1,50 @@
+{%- comment -%}
+  Prints #sl-config: every number the bag, timers and upsells use, from theme settings and real products.
+  signal-loss.js reads it instead of the static defaults. Upsells live in the bag only: the after-add
+  "Complete the fit" rows come from the product's custom.pairs metafield, the set price from Theme settings > Upsells. Edit everything under Theme settings.
+{%- endcomment -%}
+{%- liquid
+  assign post_add = settings.post_add_default
+  if template.name == 'product' and product.metafields.custom.post_add != blank
+    assign post_add_here = product.metafields.custom.post_add.value
+  endif
+  if template.name == 'product' and product.metafields.custom.pairs != blank
+    assign pairs_here = product.metafields.custom.pairs.value
+  endif
+  assign hol = settings.ship_holidays | newline_to_br | strip_newlines | split: '<br />'
+-%}
+<script type="application/json" id="sl-config">
+{
+  "drop": {"start": {{ settings.drop_start | json }}, "end": {{ settings.drop_end | json }}, "label": {{ settings.drop_label | json }}, "number": {{ settings.drop_number | json }}},
+  "next": {"number": {{ settings.next_drop_number | json }}, "label": {{ settings.next_drop_label | json }}},
+  "tiers": [
+    {"at": {{ settings.tier1_amount | default: 100 }}, "label": {{ settings.tier1_label | json }}, "short": {{ settings.tier1_short | json }}},
+    {"at": {{ settings.tier2_amount | default: 175 }}, "label": {{ settings.tier2_label | json }}, "short": {{ settings.tier2_short | json }}{% if settings.gift_product != blank %}, "gift": {{ settings.gift_product.handle | json }}{% endif %}},
+    {"at": {{ settings.tier3_amount | default: 300 }}, "label": {{ settings.tier3_label | json }}, "short": {{ settings.tier3_short | json }}, "percent": {{ settings.tier3_percent }}}
+  ],
+  "shipFlat": {{ settings.ship_flat }},
+  "pay4": {% if shop.enabled_payment_types contains 'shopify_pay' %}true{% else %}false{% endif %},
+  "gift": {{ settings.gift_product.handle | json }},
+  "limit": {{ settings.limit_per_customer }},
+  "lowStock": {{ settings.low_stock_threshold }},
+  "ship": {"tz": {{ settings.ship_tz | json }}, "cutoff": {{ settings.cutoff_hour }}, "holidays": [{%- for d in hol -%}{{ d | strip | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]},
+  "postAdd": {"default": {{ post_add.handle | json }}{% if post_add_here %}, {{ product.handle | json }}: {{ post_add_here.handle | json }}{% endif %}},
+  "downsell": {"minPrice": {{ settings.downsell_min | default: 100 }}, "apparel": {{ settings.downsell_apparel.handle | json }}, "entry": {{ settings.downsell_entry.handle | json }}},
+  "gap": [{%- for p in settings.addon_products -%}{{ p.handle | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+  "pairs": {%- if pairs_here -%}{ {{ product.handle | json }}: [{%- for p in pairs_here limit: 2 -%}{{ p.handle | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] }{%- else -%}{}{%- endif -%},
+  "bundles": [{%- if settings.bundle_products.count > 1 -%}{"title": {{ settings.bundle_title | json }}, "items": [{%- for p in settings.bundle_products -%}{{ p.handle | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}], "percent": {{ settings.bundle_percent }}}{%- endif -%}],
+  "exit": {"on": {{ settings.exit_offer | json }}},
+  "products": {
+    {%- for p in settings.addon_products -%}{% render 'sl-config-product', p: p %},{%- endfor -%}
+    {%- if settings.gift_product != blank -%}{% render 'sl-config-product', p: settings.gift_product %},{%- endif -%}
+    {%- if post_add != blank -%}{% render 'sl-config-product', p: post_add %},{%- endif -%}
+    {%- if post_add_here != blank -%}{% render 'sl-config-product', p: post_add_here %},{%- endif -%}
+    {%- if settings.downsell_apparel != blank -%}{% render 'sl-config-product', p: settings.downsell_apparel %},{%- endif -%}
+    {%- if settings.downsell_entry != blank -%}{% render 'sl-config-product', p: settings.downsell_entry %},{%- endif -%}
+    {%- for p in pairs_here limit: 2 -%}{% render 'sl-config-product', p: p %},{%- endfor -%}
+    {%- for p in settings.bundle_products -%}{% render 'sl-config-product', p: p %},{%- endfor -%}
+    {%- for item in cart.items -%}{% render 'sl-config-product', p: item.product %},{%- endfor -%}
+    "_": null
+  }
+}
+</script>

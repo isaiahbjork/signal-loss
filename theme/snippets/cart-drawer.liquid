@@ -1,0 +1,16 @@
+{%- comment -%}
+  Cart drawer shell. Lines, the drop timer, the dispatch cutoff, the reward bar, the gift with purchase,
+  add-ons and the removal downsell are rendered by signal-loss.js from /cart.js and #sl-config.
+  Real express checkout buttons and the store's enabled payment icons are server-rendered here.
+{%- endcomment -%}
+<div class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t" hidden data-cart-drawer>
+  <div class="drawer__scrim" data-cart-close></div>
+  <div class="drawer__panel" tabindex="-1" data-lenis-prevent>
+    <div class="drawer__head"><h2 id="cart-t" class="h-sm">{{ 'cart.title' | t }}</h2><button class="icon-btn" type="button" data-cart-close aria-label="{{ 'accessibility.close' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div data-cart-body></div>
+    {%- if additional_checkout_buttons -%}
+      <div class="cart__dyn" data-dyn-checkout {% if cart.item_count == 0 %}hidden{% endif %}><p class="cart__or">or express</p>{{ content_for_additional_checkout_buttons }}</div>
+    {%- endif -%}
+  </div>
+</div>
+<template id="sl-pay"><ul class="pay" aria-label="We accept">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul></template>

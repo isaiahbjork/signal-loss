@@ -1,0 +1,81 @@
+{
+  "accessibility": {
+    "skip": "Skip to content",
+    "close": "Close",
+    "quantity": "Quantity",
+    "one_more": "One more",
+    "one_fewer": "One fewer",
+    "sold_out_size": "sold out"
+  },
+  "general": {
+    "bag": "Bag",
+    "menu": "Menu",
+    "items": "items",
+    "see_drop": "See the drop",
+    "unlocks": "Opens {{ label }}",
+    "left": "left",
+    "made": "made",
+    "sold_out": "Sold out"
+  },
+  "product": {
+    "size": "Size",
+    "size_guide": "Size guide",
+    "add": "Add to bag",
+    "pick_size": "Pick a size first. Not sure? The size guide has flat measurements.",
+    "limit": "Limit {{ count }} per customer",
+    "reviews": "Reviews",
+    "same_drop": "Same drop",
+    "badge_bestseller": "Most requested",
+    "badge_back": "Core",
+    "add_short": "Add",
+    "added": "Added",
+    "unlocks_short": "Unlocks with the drop"
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is quiet.",
+    "checkout_guest": "Checkout as guest",
+    "subtotal": "Subtotal",
+    "gift": "This is a gift",
+    "gift_note": "Gift note, printed on the card (optional, 200 characters)"
+  },
+  "password": {
+    "title": "Opening soon",
+    "enter": "Enter store password",
+    "submit": "Enter"
+  },
+  "notify": {
+    "title": "Get the text",
+    "sub": "One message at 11:55 ET on drop day. Nothing else, ever. Reply STOP to leave.",
+    "mobile": "Mobile number (required)",
+    "submit": "Notify me",
+    "ok": "You're on the list.",
+    "sub_email": "One email at 11:55 ET on drop day, five minutes before checkout opens. Nothing else, ever.",
+    "email": "Email address (required)"
+  },
+  "search": {
+    "title": "Search",
+    "none": "Nothing on this frequency."
+  },
+  "customer": {
+    "login": "Log in",
+    "register": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "account": "Account",
+    "orders": "Orders",
+    "addresses": "Addresses",
+    "logout": "Log out",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "submit": "Submit",
+    "reset": "Reset password",
+    "activate": "Activate account"
+  },
+  "upsells": {
+    "pairs_title": "Complete the fit",
+    "bundle_label": "Bought together",
+    "add_all": "Add all three",
+    "recent": "Recently viewed"
+  }
+}

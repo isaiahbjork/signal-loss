@@ -1,0 +1,24 @@
+{%- comment -%}
+  Units-left bar. Real inventory: units made comes from product.metafields.custom.drop_units,
+  units left is the summed variant inventory. Accepts: product, big (boolean)
+{%- endcomment -%}
+{%- liquid
+  assign made = product.metafields.custom.drop_units.value | default: 0
+  assign left = 0
+  for v in product.variants
+    if v.inventory_management == 'shopify' and v.inventory_quantity > 0
+      assign left = left | plus: v.inventory_quantity
+    endif
+  endfor
+  if made == 0
+    assign made = left
+  endif
+  assign ratio = 1
+  if made > 0
+    assign ratio = left | times: 1.0 | divided_by: made
+  endif
+-%}
+<div class="units{% if big %} units--big{% endif %}{% if ratio < 0.2 %} is-low{% endif %}" data-units data-live-inventory data-handle="{{ product.handle }}" data-total="{{ made }}" data-left="{{ left }}">
+  <div class="units__bar" aria-hidden="true"><span class="units__fill" style="--left:{{ ratio }}"></span><span class="units__ticks"></span></div>
+  <p class="units__txt mono"><span data-units-label>{{ left }} / {{ made }}</span> <span class="units__state" data-units-state>{% if left == 0 %}{{ 'general.sold_out' | t }}{% else %}{{ 'general.left' | t }}{% endif %}</span></p>
+</div>

@@ -1,0 +1,57 @@
+{%- comment -%}
+  The 313: who makes it and how. The radio map is the centrepiece: the lookbook stations are plotted on it and each one
+  (and each photo plate under it) opens the lookbook tuned to that station. Then the drop log, the credits, shipping.
+  Blocks: station, step (how a drop works), credit (who), fact (shipping & returns).
+{%- endcomment -%}
+<section class="wrap about" aria-labelledby="ab-h-{{ section.id }}"><p class="mono label red">{{ section.settings.label | escape }}</p><h1 id="ab-h-{{ section.id }}" class="h-xl">{{ section.settings.heading | escape | newline_to_br }}</h1>
+  <p class="about__lede">{{ section.settings.lede | escape }}</p></section>
+<section class="stations" aria-labelledby="st-h-{{ section.id }}"><div class="wrap">
+  <div class="sec-head"><h2 id="st-h-{{ section.id }}" class="h-md">{{ section.settings.stations_heading | escape }}</h2><p class="sec-head__meta mono">{{ section.settings.stations_note | escape }}</p></div>
+  <figure class="stations__map">{% render 'radio-map', stations: section.blocks, lookbook: section.settings.lookbook, id: section.id %}<figcaption class="mono small">Fig. 1, Detroit as we hear it. Not to scale.</figcaption></figure>
+  <ol class="plates">
+    {%- assign n = 0 -%}
+    {%- for block in section.blocks -%}{%- if block.type == 'station' -%}
+      {%- assign n = n | plus: 1 -%}
+      <li {{ block.shopify_attributes }}><a class="plate" href="{{ section.settings.lookbook.url }}#f{{ block.settings.freq }}"><span class="plate__img grain">{%- if block.settings.image -%}{{ block.settings.image | image_url: width: 800 | image_tag: widths: '480, 800', sizes: '(min-width: 900px) 16vw, 45vw', loading: 'lazy', alt: '' }}{%- else -%}{%- assign fb = 'lb-' | append: n | append: '-1200.webp' -%}<img src="{{ fb | asset_url }}" alt="" width="1376" height="774" loading="lazy" decoding="async">{%- endif -%}</span><span class="plate__f mono">{{ block.settings.freq }}</span><span class="plate__p">{{ block.settings.place | escape }}</span><span class="plate__t mono">{{ block.settings.time | escape }}</span></a></li>
+    {%- endif -%}{%- endfor -%}
+  </ol>
+</div></section>
+<section class="wrap about__two">
+  <div><h2 class="h-md">{{ section.settings.log_heading | escape }}</h2><ol class="log">{%- for block in section.blocks -%}{%- if block.type == 'step' -%}<li {{ block.shopify_attributes }}><span class="log__t mono">{{ block.settings.when | escape }}</span><p><b>{{ block.settings.title | escape }}</b> {{ block.settings.text | escape }}</p></li>{%- endif -%}{%- endfor -%}</ol></div>
+  <div><h2 class="h-md">{{ section.settings.who_heading | escape }}</h2><dl class="credits">{%- for block in section.blocks -%}{%- if block.type == 'credit' -%}<div {{ block.shopify_attributes }}><dt class="mono">{{ block.settings.role | escape }}</dt><dd>{{ block.settings.name | escape }}</dd></div>{%- endif -%}{%- endfor -%}</dl>{%- if section.settings.who_note != blank -%}<p class="small muted credits__more">{{ section.settings.who_note | escape }}</p>{%- endif -%}</div>
+</section>
+<section class="wrap about__ship" id="shipping" aria-labelledby="sh-h-{{ section.id }}"><h2 id="sh-h-{{ section.id }}" class="h-md">{{ section.settings.ship_heading | escape }}</h2><dl class="facts">{%- for block in section.blocks -%}{%- if block.type == 'fact' -%}<div {{ block.shopify_attributes }}><dt class="mono">{{ block.settings.key | escape }}</dt><dd>{{ block.settings.value | escape }}</dd></div>{%- endif -%}{%- endfor -%}</dl></section>
+{% schema %}
+{
+  "name": "The 313",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "The 313" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Made in the 313.\nGone when it's gone." },
+    { "type": "textarea", "id": "lede", "label": "Intro" },
+    { "type": "text", "id": "stations_heading", "label": "Map heading", "default": "Six stations" },
+    { "type": "text", "id": "stations_note", "label": "Map note", "default": "Where the drop was shot · pick one to tune the lookbook to it" },
+    { "type": "page", "id": "lookbook", "label": "Lookbook page" },
+    { "type": "text", "id": "log_heading", "label": "Drop log heading", "default": "How a drop works" },
+    { "type": "text", "id": "who_heading", "label": "Credits heading", "default": "Who" },
+    { "type": "text", "id": "who_note", "label": "Credits note", "default": "Four people, one screen, one press, all inside city limits." },
+    { "type": "text", "id": "ship_heading", "label": "Shipping heading", "default": "Shipping & returns" }
+  ],
+  "blocks": [
+    { "type": "station", "name": "Station", "settings": [
+      { "type": "text", "id": "freq", "label": "Frequency", "default": "88.1" },
+      { "type": "text", "id": "place", "label": "Place", "default": "Michigan Central" },
+      { "type": "text", "id": "time", "label": "Day and time", "default": "Sun 6:40 AM" },
+      { "type": "image_picker", "id": "image", "label": "Photo plate (3:2)" },
+      { "type": "number", "id": "map_x", "label": "Map position x (0–600)", "default": 160 },
+      { "type": "number", "id": "map_y", "label": "Map position y (0–460)", "default": 350 },
+      { "type": "number", "id": "label_x", "label": "Label x", "default": 160 },
+      { "type": "number", "id": "label_y", "label": "Label y", "default": 334 },
+      { "type": "select", "id": "anchor", "label": "Label alignment", "options": [ { "value": "start", "label": "Left" }, { "value": "middle", "label": "Centre" }, { "value": "end", "label": "Right" } ], "default": "middle" }
+    ] },
+    { "type": "step", "name": "Drop log step", "settings": [ { "type": "text", "id": "when", "label": "When", "default": "12:00 ET" }, { "type": "text", "id": "title", "label": "Title", "default": "On air." }, { "type": "textarea", "id": "text", "label": "Text" } ] },
+    { "type": "credit", "name": "Credit", "settings": [ { "type": "text", "id": "role", "label": "Role", "default": "Pattern & cut" }, { "type": "text", "id": "name", "label": "Name", "default": "Renee Castillo" } ] },
+    { "type": "fact", "name": "Shipping fact", "settings": [ { "type": "text", "id": "key", "label": "Label", "default": "Dispatch" }, { "type": "textarea", "id": "value", "label": "Text" } ] }
+  ],
+  "presets": [ { "name": "The 313" } ]
+}
+{% endschema %}

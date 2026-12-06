@@ -1,0 +1,174 @@
+{
+  "sections": {
+    "hero": {
+      "type": "drop-hero",
+      "blocks": {
+        "c1": {
+          "type": "slide",
+          "settings": {
+            "caption": "Top deck over Randolph St, 11:58 PM",
+            "alt": "Marcus from behind on the top deck of a downtown parking garage at night, the full test-card print on the back of the Dead Air Hoodie, the river and the towers beyond",
+            "fallback": "hero-r4-1200.webp"
+          }
+        },
+        "c2": {
+          "type": "slide",
+          "settings": {
+            "caption": "Woodward and Grand River, 1:40 AM",
+            "alt": "Marcus in the Dead Air Hoodie and Dee in the Test Pattern Tee crossing Woodward at night",
+            "fallback": "hero-2-1200.webp"
+          }
+        },
+        "c3": {
+          "type": "slide",
+          "settings": {
+            "caption": "Riverwalk, 12:20 AM",
+            "alt": "Marcus and Dee on the Riverwalk at night, downtown lit up across the water",
+            "fallback": "hero-1200.webp"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {}
+    },
+    "drop": {
+      "type": "drop-grid",
+      "settings": {
+        "heading": "The drop",
+        "limit": 6
+      }
+    },
+    "dial": {
+      "type": "lookbook-dial",
+      "settings": {
+        "heading": "Tune in"
+      },
+      "blocks": {
+        "s1": {
+          "type": "station",
+          "settings": {
+            "freq": 88.1,
+            "place": "Michigan Central",
+            "time": "Sun 6:40 AM",
+            "focus": 52,
+            "x_1": 52,
+            "y_1": 38,
+            "x_2": 51,
+            "y_2": 70,
+            "crop_y": 15,
+            "product_1": "dead-air-hoodie",
+            "product_2": "carrier-wave-cargo"
+          }
+        },
+        "s2": {
+          "type": "station",
+          "settings": {
+            "freq": 91.9,
+            "place": "Under the Ambassador Bridge",
+            "time": "Thu 1:15 AM",
+            "focus": 64,
+            "x_1": 64,
+            "y_1": 40,
+            "product_1": "dead-air-hoodie"
+          }
+        },
+        "s3": {
+          "type": "station",
+          "settings": {
+            "freq": 96.3,
+            "place": "Eastern Market, Shed 3",
+            "time": "Fri 11:20 PM",
+            "focus": 46,
+            "x_1": 45,
+            "y_1": 14,
+            "x_2": 51,
+            "y_2": 40,
+            "x_3": 41,
+            "y_3": 70,
+            "product_1": "313-khz-beanie",
+            "product_2": "station-id-long-sleeve",
+            "product_3": "carrier-wave-cargo"
+          }
+        },
+        "s4": {
+          "type": "station",
+          "settings": {
+            "freq": 99.5,
+            "place": "People Mover, Times Square",
+            "time": "Tue 9:25 PM",
+            "focus": 28,
+            "x_1": 27,
+            "y_1": 38,
+            "x_2": 28,
+            "y_2": 66,
+            "product_1": "test-pattern-tee",
+            "product_2": "carrier-wave-cargo"
+          }
+        },
+        "s5": {
+          "type": "station",
+          "settings": {
+            "freq": 101.9,
+            "place": "Dequindre Cut",
+            "time": "Wed 1:02 AM",
+            "focus": 50,
+            "x_1": 50,
+            "y_1": 42,
+            "crop_y": 30,
+            "product_1": "off-air-work-jacket"
+          }
+        },
+        "s6": {
+          "type": "station",
+          "settings": {
+            "freq": 106.7,
+            "place": "Belle Isle, off-season",
+            "time": "Mon 6:15 AM",
+            "focus": 62,
+            "x_1": 52,
+            "y_1": 42,
+            "x_2": 65,
+            "y_2": 21,
+            "x_3": 65,
+            "y_3": 47,
+            "product_1": "dead-air-hoodie",
+            "product_2": "313-khz-beanie",
+            "product_3": "off-air-work-jacket"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "manifesto": {
+      "type": "manifesto",
+      "settings": {
+        "link": "/pages/the-313",
+        "link_text": "Who makes it, and the six stations on the map"
+      }
+    },
+    "archive": {
+      "type": "archive-strip",
+      "settings": {
+        "blog": "archive"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "drop",
+    "dial",
+    "manifesto",
+    "archive"
+  ]
+}

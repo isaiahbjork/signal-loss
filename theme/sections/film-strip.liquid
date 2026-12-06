@@ -1,0 +1,48 @@
+{%- comment -%}
+  Lookbook contact sheet: one roll, eight frames. Each block is a frame with an edge number, a caption and what's worn.
+  Tick "Campaign pick" to circle it in grease pencil. Station frames link to the dial (lookbook#f96.3), others to a product.
+{%- endcomment -%}
+<section class="sheet wrap" aria-labelledby="sheet-t-{{ section.id }}">
+  <div class="sheet__head"><h2 id="sheet-t-{{ section.id }}" class="h-md">{{ section.settings.heading | escape }}</h2><p class="sheet__credits mono small">{%- assign cr = section.settings.credits | split: '|' -%}{%- for c in cr -%}<span>{{ c | strip | escape }}</span>{%- endfor -%}</p></div>
+  <ol class="film">
+    {%- for block in section.blocks limit: 12 -%}
+      {%- liquid
+        assign p = block.settings.product
+        if block.settings.freq != blank
+          assign href = request.path | append: '#f' | append: block.settings.freq
+        else
+          assign href = p.url
+        endif
+      -%}
+      <li class="film__frame{% if block.settings.portrait %} is-vert{% endif %}{% if block.settings.pick %} is-pick{% endif %}" {{ block.shopify_attributes }}>
+        <a class="film__img" href="{{ href }}" tabindex="-1" aria-hidden="true" draggable="false"><span class="film__win grain">{%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1000 | image_tag: widths: '480, 800, 1000', sizes: '(min-width: 900px) 24vw, 50vw', loading: 'lazy', alt: '' }}{%- endif -%}</span>{%- if block.settings.pick -%}<svg class="film__pencil" viewBox="0 0 300 104" preserveAspectRatio="none" aria-hidden="true"><path d="M8 52 C 4 20, 60 4, 150 6 C 240 8, 296 24, 292 54 C 288 88, 220 100, 140 98 C 60 96, 6 84, 10 50 C 12 40, 20 30, 34 24"/></svg>{%- endif -%}</a>
+        <p class="film__edge mono" aria-hidden="true"><span>{{ section.settings.edge | escape }}</span><span>▸ {{ block.settings.frame | escape }}</span></p>
+        <p class="film__cap"><span class="mono">{% if block.settings.freq != blank %}{{ block.settings.freq }} FM{% else %}{{ block.settings.frame | escape }}{% endif %}</span> {{ block.settings.caption | escape }}{% if block.settings.pick %} <span class="film__pick mono">Campaign</span>{% endif %}</p>
+        {%- if p != blank -%}<p class="film__look small">Wearing <a href="{{ p.url }}">{{ p.title | escape }}</a>{% if block.settings.product_2 != blank %}, <a href="{{ block.settings.product_2.url }}">{{ block.settings.product_2.title | escape }}</a>{% endif %}</p>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+{% schema %}
+{
+  "name": "Contact sheet",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact sheet" },
+    { "type": "text", "id": "credits", "label": "Credits (separate with |)", "default": "Drop 07 “Dead Air” · Detroit · Nov 2026 | Cast: Marcus, Dee, Andre | Styling: Renee Castillo" },
+    { "type": "text", "id": "edge", "label": "Edge print", "default": "SL 07" }
+  ],
+  "blocks": [
+    { "type": "frame", "name": "Frame", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "frame", "label": "Frame number", "default": "1" },
+      { "type": "text", "id": "freq", "label": "Station frequency (links to the dial)", "info": "Leave empty for a product frame." },
+      { "type": "text", "id": "caption", "label": "Caption", "default": "Michigan Central · Sun 6:40 AM" },
+      { "type": "product", "id": "product", "label": "Wearing" },
+      { "type": "product", "id": "product_2", "label": "Also wearing" },
+      { "type": "checkbox", "id": "portrait", "label": "Portrait frame (crop chin to knee)", "default": false },
+      { "type": "checkbox", "id": "pick", "label": "Campaign pick (circled)", "default": false }
+    ] }
+  ],
+  "presets": [ { "name": "Contact sheet", "blocks": [ { "type": "frame" }, { "type": "frame" }, { "type": "frame" }, { "type": "frame" } ] } ]
+}
+{% endschema %}

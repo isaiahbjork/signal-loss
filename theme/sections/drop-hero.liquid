@@ -1,0 +1,80 @@
+{%- comment -%}
+  Campaign hero: up to three photos played through a broadcast shader (WebGL: line jitter, RGB split that grows
+  with scroll speed and near the pointer, a burst of static between channels). The first photo is a plain <img>,
+  so it is the LCP and the no-JS / reduced-motion view. The countdown flips to LIVE at settings.drop_start.
+{%- endcomment -%}
+<section class="hero" data-hero aria-labelledby="hero-t-{{ section.id }}">
+  <div class="hero__media grain" data-signal>
+    {%- for block in section.blocks limit: 3 -%}
+      <figure class="hero__slide{% if forloop.first %} is-on{% endif %}" data-signal-slide="CH {{ forloop.index }} · {{ block.settings.caption | escape }}" {{ block.shopify_attributes }}>
+        {%- if forloop.first -%}
+          <picture>
+            {%- if section.settings.mobile_image -%}<source media="(max-width: 699px)" srcset="{{ section.settings.mobile_image | image_url: width: 480 }} 480w, {{ section.settings.mobile_image | image_url: width: 800 }} 800w, {{ section.settings.mobile_image | image_url: width: 1000 }} 1000w" sizes="100vw">{%- else -%}<source media="(max-width: 699px)" srcset="{{ 'hero-r4-tall-800.webp' | asset_url }}">{%- endif -%}
+            {%- if block.settings.image -%}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: widths: '800, 1200, 1600', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: block.settings.alt }}
+            {%- else -%}
+              <img src="{{ block.settings.fallback | asset_url }}" width="1376" height="774" alt="{{ block.settings.alt | escape }}" fetchpriority="high">
+            {%- endif -%}
+          </picture>
+        {%- else -%}
+          {%- if block.settings.image -%}<img data-signal-src="{{ block.settings.image | image_url: width: 1400 }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" alt="{{ block.settings.alt | escape }}">{%- else -%}<img data-signal-src="{{ block.settings.fallback | asset_url }}" width="1376" height="774" alt="{{ block.settings.alt | escape }}">{%- endif -%}
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+    <canvas class="hero__noise" data-noise width="160" height="90" aria-hidden="true"></canvas>
+    <div class="hero__scan" aria-hidden="true"></div>
+  </div>
+  <div class="hero__inner wrap">
+    <div class="hero__meta mono">
+      <p><span class="dot" aria-hidden="true"></span> <span data-signal-ch>CH 1 · {{ section.blocks.first.settings.caption | escape }}</span></p>
+      <p data-when="pre">Drop {{ settings.drop_number }} · {{ settings.drop_label }}</p><p data-when="live" class="red">On air now</p>
+    </div>
+    <h1 class="sr-only" id="hero-t-{{ section.id }}">{{ shop.name }} Drop {{ settings.drop_number }}, {{ settings.drop_title }}: {{ settings.drop_units }} numbered pieces, {{ settings.drop_label }}. {{ section.settings.tagline }}</h1>
+    <div class="hero__foot">
+      <p class="hero__title glitch" aria-hidden="true">{{ settings.drop_title | escape }}</p>
+      <div class="count" data-countdown data-start="{{ settings.drop_start }}">
+        <p class="count__time" data-when="pre" aria-hidden="true"><span class="count__grp"><span data-cd="d">00</span><span class="count__lab mono">Days</span></span><span class="count__sep">:</span><span class="count__grp"><span data-cd="h">00</span><span class="count__lab mono">Hrs</span></span><span class="count__sep">:</span><span class="count__grp"><span data-cd="m">00</span><span class="count__lab mono">Min</span></span><span class="count__sep">:</span><span class="count__grp"><span data-cd="s">00</span><span class="count__lab mono">Sec</span></span></p>
+        <p class="sr-only" data-when="pre" data-cd-sr>Drop {{ settings.drop_number }} opens {{ settings.drop_label }}.</p>
+        <p class="count__left" data-when="live"><span class="count__n"><b data-drop-left>{{ settings.drop_units }}</b></span><span class="count__of mono"><span class="onair" aria-hidden="true"></span>of {{ settings.drop_units }} left<br>limit {{ settings.limit_per_customer }} each</span></p>
+      </div>
+      <div class="hero__side">
+        <div class="hero__blurb">{{ section.settings.blurb }}</div>
+        {%- if section.settings.show_notify -%}<div data-when="pre">{% render 'notify-form', id: section.id, compact: true %}</div>{%- endif -%}
+        <p class="hero__cta"><a class="btn btn--red" href="#drop" data-when="live">Shop the drop <span class="arr" aria-hidden="true">→</span></a><a class="link-arrow" href="#drop" data-when="pre">See the pieces <span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{%- if section.settings.crawl != blank -%}
+  {%- assign items = section.settings.crawl | split: '|' -%}
+  <div class="crawl crawl--big" aria-hidden="true"><div class="crawl__track">{%- for r in (1..2) -%}<div class="crawl__run">{%- for t in items -%}{%- if t contains 'Tune in' and section.settings.crawl_live != blank -%}<span><span data-when="pre">{{ t | strip | escape }}</span><span data-when="live">{{ section.settings.crawl_live | escape }}</span></span>{%- else -%}<span>{{ t | strip | escape }}</span>{%- endif -%}<i>●</i>{%- endfor -%}</div>{%- endfor -%}</div></div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Drop hero",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Start time, drop number, title and units live in Theme settings > Drop." },
+    { "type": "image_picker", "id": "mobile_image", "label": "Phone image (4:5)" },
+    { "type": "text", "id": "tagline", "label": "Tagline (screen readers)", "default": "Made in the 313. Gone when it's gone." },
+    { "type": "richtext", "id": "blurb", "label": "Blurb", "default": "<p>Six pieces cut and printed on the east side, numbered 001 to 300. Dead air is the gap between the last song and whatever comes next. This is that gap, in heavyweight cotton.</p>" },
+    { "type": "checkbox", "id": "show_notify", "label": "Show 'Get the text' form before the drop", "default": true },
+    { "type": "text", "id": "crawl", "label": "Crawl under the hero (separate with |)", "default": "Dead Air | 07 / 300 | Tune in Fri 12:00 ET | Limit 2 | Numbered by hand | Detroit" },
+    { "type": "text", "id": "crawl_live", "label": "Once live, the \"Tune in\" item says", "default": "On air now" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Channel (photo)",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo (16:9)" },
+        { "type": "text", "id": "caption", "label": "Channel caption", "default": "Under the Ambassador Bridge, 11:58 PM" },
+        { "type": "text", "id": "alt", "label": "Alt text", "default": "The test-card print on the back of the Dead Air Hoodie under the Ambassador Bridge at night" },
+        { "type": "text", "id": "fallback", "label": "Bundled photo if none picked", "default": "hero-r4-1200.webp" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Drop hero", "blocks": [ { "type": "slide" } ] } ]
+}
+{% endschema %}

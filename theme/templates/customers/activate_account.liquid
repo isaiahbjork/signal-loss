@@ -1,0 +1,7 @@
+<section class="wrap nt"><h1 class="h-xl">{{ 'customer.activate' | t }}</h1>
+{%- form 'activate_customer_password', class: 'raffle' -%}
+  {{ form.errors | default_errors }}
+  <label for="ac-pw">{{ 'customer.password' | t }}</label><input id="ac-pw" type="password" name="customer[password]" autocomplete="new-password" required>
+  <label for="ac-pw2">Confirm</label><input id="ac-pw2" type="password" name="customer[password_confirmation]" autocomplete="new-password" required>
+  <button class="btn btn--red" type="submit">{{ 'customer.activate' | t }}</button>
+{%- endform -%}</section>
